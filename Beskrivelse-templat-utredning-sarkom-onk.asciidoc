@@ -4,7 +4,7 @@
 == Metadata
 
 
-TemplateId:: onk_sarkom_utredning.v0.4.1
+TemplateId:: onk_sarkom_utredning.v0.4.3
 
 
 Archetype:: openEHR-EHR-COMPOSITION.encounter.v1
@@ -38,15 +38,15 @@ a|
 OBSERVATION: _openEHR-EHR-OBSERVATION.problem_screening.v1_
 
 
-Svarene kan være selvrapporterte.
+Registrering av aktuelle tumorhendelse.
 |at0034| 0..1| DV_CODED_TEXT | Kartleggingsformål
 a|
 * Tumorhendelse (no.onk.kartlegging: 03)
-
-
-Dette dataelementet er ment for å sette en kontekst for spørsmålene, dersom man senere ønsker å gjøre spørringer på dataene. Det er ikke forventet at dette dataelementet skal være synlig for en bruker av skjemaet, men kun tilgjengelig i de lagrede dataene. For eksempel: "Preoperativ screening" eller navnet på det faktiske spørreskjemaet.
 |at0043| 0..1| DV_TEXT | Merknad tumorhendelse
 a|
+
+
+Fritekstbeskrivelse av tumorhendelse.
 5+a|*Spesifikt problem eller diagnose (primærtumor)* + 
 CLUSTER: _at0022_
 |at0004| 1..1| DV_CODED_TEXT | Problem/diagnosenavn
@@ -54,15 +54,12 @@ a|
 * Primærtumor (med eller uten metastase(r)) (SNOMED-CT: 372087000)
 * Lokalt residiv (med eller uten metastase(r)) (SNOMED-CT: 25173007)
 * Kun metastase(r) (SNOMED-CT: 128462008)
-
-
-Koding av problem/diagnosenavnet med en terminologi foretrekkes, der det er mulig.
 |at0005| 0..1| DV_CODED_TEXT | Tilstede?
 a|
 * at0023 -> Ja 
 
 
-Navnet på dataelementet kan omformuleres til det spesifikke spørsmålet i et templat eller brukergrensesnitt. Det foreslåtte verdisettet kan tilpasses/endres i det enkelte bruksområde ved å benytte de alternative datatypene DV_TEXT eller DV_BOOLEAN.
+Settes automatisk til "Ja" ved valg av tumorhendelse.
 |====
 == Kartleggingspørsmål om sykdomshåndtering (henvisning)
 [options="header", cols="3,3,5,5,30"]
@@ -72,13 +69,10 @@ Navnet på dataelementet kan omformuleres til det spesifikke spørsmålet i et t
 OBSERVATION: _openEHR-EHR-OBSERVATION.management_screening.v1_
 
 
-Svarene kan være selvrapporterte.
+Registrering av henvisende aktør.
 |at0034| 0..1| DV_CODED_TEXT | Kartleggingsformål
 a|
 * Henvist_fra (no.onk.kartlegging: 06)
-
-
-Dette dataelementet er ment for å sette en kontekst for spørsmålene, dersom man senere ønsker å gjøre spørringer på dataene. Det er ikke forventet at dette dataelementet skal være synlig for en bruker av skjemaet, men kun tilgjengelig i de lagrede dataene. For eksempel: "Preoperativ screening" eller navnet på det faktiske spørreskjemaet.
 5+a|*Sykdomshåndteringsaktivitet* + 
 CLUSTER: _at0022_
 |at0004| 1..1| DV_CODED_TEXT | Navn på sykdomshåndtering
@@ -86,30 +80,16 @@ a|
 * Referral to further evaluation and/or treatment (situation) (SNOMED-CT: 10051000202100)
 
 
-For eksempel: 
-- Innlagt på sykehus
-- Innlagt på intensivavdeling
-- Bruk av kompresjonstrømper
-- Daglige sårskift
-- ECMO
 
-Koding av "Navn på sykdomshåndtering/behandling" med en terminologi foretrekkes, der det er mulig.
+
+
 |at0005| 0..1| DV_CODED_TEXT | Spesifikk sykdomshåndtering?
 a|
 * at0023 -> Ja 
-
-
-Navnet på dataelementet kan omformuleres til det spesifikke spørsmålet i et templat eller brukergrensesnitt. Det foreslåtte verdisettet kan tilpasses/endres i det enkelte bruksområde ved å benytte de alternative datatypene DV_TEXT eller DV_BOOLEAN.
 |at0037| 0..1| DV_DATE_TIME | Dato for henvisning sarkomsenter
 |
-
-
-Dataelementet "Start" er løst modellert for å støtte ulike måter spørsmål om tidsrom for start av sykdomshåndtering eller behandling stilles i et spørreskjema. Den spesifikke og tiltenkte semantikken defineres i et templat. For eksempel: Dato/klokkeslett brukes for dato for når behandlingen ble utført. Intervall av dato/ klokkeslett brukes for å sette en tidsperiode, for eksempel mellom 1940 og 1942. Tekst brukes for spørsmålstillinger som "Rett etter en operasjon", "For en uke siden", "Opp til to uker siden", "Tre uker siden". Varighet brukes for å registrere individets alder ved debut. Intervall av varighet for å registrere tilnærmet alder ved behandling.
 5+a|*Organisasjon* + 
 CLUSTER: _openEHR-EHR-CLUSTER.organisation.v1_
-
-
-For eksempel: Et firma, institusjon, selskap, forening, nettverk, avdeling, gruppe i nærmiljøet, forsikringsselskap, behandlingsteam eller en gruppe av naboer som opptrer som støtte.
 |at0001| 0..1| DV_CODED_TEXT | Henvist fra
 a|
 * Helse Sør-Øst (no.onk.sykehusnavnrhf: 1)
@@ -119,14 +99,11 @@ a|
 * Spesialistsentre og private (no.onk.sykehusnavnrhf: 5)
 * Fastlege (no.onk.sykehusnavnrhf: 7)
 * Annet (no.onk.sykehusnavnrhf: 6)
-
-
-For eksempel: "Haukeland Sykehus", "Årstad hjemmesykepleie", "YNWA Oslo" eller "JB Smith advokater".
 5+a|*Helse sør-øst* + 
 CLUSTER: _openEHR-EHR-CLUSTER.organisation.v1_
 
 
-For eksempel: Et firma, institusjon, selskap, forening, nettverk, avdeling, gruppe i nærmiljøet, forsikringsselskap, behandlingsteam eller en gruppe av naboer som opptrer som støtte.
+Foretak i Helse Sør-Øst.
 |at0001| 0..1| DV_CODED_TEXT | SykehusnavnHFSorOST
 a|
 * Akershus Universitetssykehus HF, Kongsvinger (no.onk.sykehusnavnhfsorost: 0402)
@@ -164,12 +141,12 @@ a|
 * Annet (no.onk.sykehusnavnhfsorost: 1)
 
 
-For eksempel: "Haukeland Sykehus", "Årstad hjemmesykepleie", "YNWA Oslo" eller "JB Smith advokater".
+Kodet med KREMT sine koder.
 5+a|*Helse Vest* + 
 CLUSTER: _openEHR-EHR-CLUSTER.organisation.v1_
 
 
-For eksempel: Et firma, institusjon, selskap, forening, nettverk, avdeling, gruppe i nærmiljøet, forsikringsselskap, behandlingsteam eller en gruppe av naboer som opptrer som støtte.
+Foretak i Helse Vest.
 |at0001| 0..1| DV_CODED_TEXT | SykehusnavnHFVest
 a|
 * Haraldsplass Diakonale Sykehus (no.onk.sykehusnavnhfvest: 1302)
@@ -186,12 +163,12 @@ a|
 * Annet (no.onk.sykehusnavnhfvest: 1)
 
 
-For eksempel: "Haukeland Sykehus", "Årstad hjemmesykepleie", "YNWA Oslo" eller "JB Smith advokater".
+Kodet med KREMT sine koder.
 5+a|*Helse Midt* + 
 CLUSTER: _openEHR-EHR-CLUSTER.organisation.v1_
 
 
-For eksempel: Et firma, institusjon, selskap, forening, nettverk, avdeling, gruppe i nærmiljøet, forsikringsselskap, behandlingsteam eller en gruppe av naboer som opptrer som støtte.
+Foretak i Helse Midt.
 |at0001| 0..1| DV_CODED_TEXT | SykehusnavnHFMidt
 a|
 * Helse Møre og Romsdal HF, Kristiansund sjukehus (no.onk.sykehusnavnhfmidt: 1501)
@@ -205,12 +182,12 @@ a|
 * Annet (no.onk.sykehusnavnhfmidt: 1)
 
 
-For eksempel: "Haukeland Sykehus", "Årstad hjemmesykepleie", "YNWA Oslo" eller "JB Smith advokater".
+Kodet med KREMT sine koder.
 5+a|*Helse Nord* + 
 CLUSTER: _openEHR-EHR-CLUSTER.organisation.v1_
 
 
-For eksempel: Et firma, institusjon, selskap, forening, nettverk, avdeling, gruppe i nærmiljøet, forsikringsselskap, behandlingsteam eller en gruppe av naboer som opptrer som støtte.
+Foretak i Helse Nord.
 |at0001| 0..1| DV_CODED_TEXT | SykehusnavnHFNord
 a|
 * Finnmarkssykehuset HF, Hammerfest sykehus (no.onk.sykehusnavnhfnord: 2001)
@@ -228,12 +205,9 @@ a|
 * Annet (no.onk.sykehusnavnhfnord: 1)
 
 
-For eksempel: "Haukeland Sykehus", "Årstad hjemmesykepleie", "YNWA Oslo" eller "JB Smith advokater".
+Kodet med KREMT sine koder.
 5+a|*Spesialistsentre og private* + 
 CLUSTER: _openEHR-EHR-CLUSTER.organisation.v1_
-
-
-For eksempel: Et firma, institusjon, selskap, forening, nettverk, avdeling, gruppe i nærmiljøet, forsikringsselskap, behandlingsteam eller en gruppe av naboer som opptrer som støtte.
 |at0001| 0..1| DV_CODED_TEXT | SyhkehusnavnSpesSenter
 a|
 * Aleris Bodø (no.onk.sykehusnavnspessenter: 6089)
@@ -325,27 +299,21 @@ a|
 * Annet (no.onk.sykehusnavnspessenter: 1)
 
 
-For eksempel: "Haukeland Sykehus", "Årstad hjemmesykepleie", "YNWA Oslo" eller "JB Smith advokater".
+Kodet med KREMT sine koder.
 5+a|*Spesifiser annet SykehusnavnRHF* + 
 CLUSTER: _openEHR-EHR-CLUSTER.organisation.v1_
-
-
-For eksempel: Et firma, institusjon, selskap, forening, nettverk, avdeling, gruppe i nærmiljøet, forsikringsselskap, behandlingsteam eller en gruppe av naboer som opptrer som støtte.
 |at0001| 0..1| DV_TEXT | Spesifiser SykehusnavnRHF
 a|
 
 
-For eksempel: "Haukeland Sykehus", "Årstad hjemmesykepleie", "YNWA Oslo" eller "JB Smith advokater".
+Fritekstbeskrivelse av "Annet".
 5+a|*Spesifiser annet SykehusnavnHF* + 
 CLUSTER: _openEHR-EHR-CLUSTER.organisation.v1_
-
-
-For eksempel: Et firma, institusjon, selskap, forening, nettverk, avdeling, gruppe i nærmiljøet, forsikringsselskap, behandlingsteam eller en gruppe av naboer som opptrer som støtte.
 |at0001| 0..1| DV_TEXT | Spesifiser SykehusnavnHF
 a|
 
 
-For eksempel: "Haukeland Sykehus", "Årstad hjemmesykepleie", "YNWA Oslo" eller "JB Smith advokater".
+Fritekstbeskrivelse av "Annet".
 |====
 == Kartleggingsspørsmål om problemer eller diagnoser (predisponerende tilstander)
 [options="header", cols="3,3,5,5,30"]
@@ -355,23 +323,20 @@ For eksempel: "Haukeland Sykehus", "Årstad hjemmesykepleie", "YNWA Oslo" eller 
 OBSERVATION: _openEHR-EHR-OBSERVATION.problem_screening.v1_
 
 
-Svarene kan være selvrapporterte.
+Registrering av tilstander som predisponerer fra sarkom.
 |at0034| 0..1| DV_CODED_TEXT | Kartleggingsformål
 a|
 * Predisponerende_tilstand (no.onk.kartlegging: 07)
-
-
-Dette dataelementet er ment for å sette en kontekst for spørsmålene, dersom man senere ønsker å gjøre spørringer på dataene. Det er ikke forventet at dette dataelementet skal være synlig for en bruker av skjemaet, men kun tilgjengelig i de lagrede dataene. For eksempel: "Preoperativ screening" eller navnet på det faktiske spørreskjemaet.
 |at0028| 0..1| DV_CODED_TEXT | Er det påvist tilstand hos pasient som disponerer for sarkom?
 a|
 * at0031 -> Ja 
 * at0032 -> Nei 
 * at0033 -> Ukjent 
-
-
-Navnet på dataelementet kan omformuleres til det spesifikke spørsmålet i et templat eller brukergrensesnitt. Det foreslåtte verdisettet kan tilpasses/endres i det enkelte bruksområde ved å benytte de alternative datatypene DV_TEXT eller DV_BOOLEAN.
 |at0043| 0..1| DV_TEXT | Merknad predisponerende tilstander
 a|
+
+
+Overordnet fritekstbeskrivelse av predisponerende tilstander.
 5+a|*Spesifikt problem eller diagnose* + 
 CLUSTER: _at0022_
 |at0004| 1..1| DV_CODED_TEXT | Predisponerende tilstand
@@ -387,15 +352,18 @@ a|
 * Cowdens syndrom (ORPHA: 201)
 
 
-Koding av problem/diagnosenavnet med en terminologi foretrekkes, der det er mulig.
+Verdisett for predisponerende tilstander er hentet fra KREMT.
 |at0005| 0..1| DV_CODED_TEXT | Tilstede?
 a|
 * at0023 -> Ja 
 
 
-Navnet på dataelementet kan omformuleres til det spesifikke spørsmålet i et templat eller brukergrensesnitt. Det foreslåtte verdisettet kan tilpasses/endres i det enkelte bruksområde ved å benytte de alternative datatypene DV_TEXT eller DV_BOOLEAN.
+Settes automatisk til "Ja" ved registrering av spesifikk predisponerende tilstand.
 |at0025| 0..1| DV_TEXT | Merknad
 a|
+
+
+Ytterligere fritekstbeskrivelse om den spesifikke tilstanden. 
 |====
 == Tidligere kreft/kreftbehandling
 == Tidligere kreft
@@ -406,41 +374,32 @@ a|
 OBSERVATION: _openEHR-EHR-OBSERVATION.problem_screening.v1_
 
 
-Svarene kan være selvrapporterte.
+Registrering av tidligere kreftdiagnose.
 |at0034| 0..1| DV_CODED_TEXT | Kartleggingsformål
 a|
 * Tidligere_kreft (no.onk.kartlegging: 08)
-
-
-Dette dataelementet er ment for å sette en kontekst for spørsmålene, dersom man senere ønsker å gjøre spørringer på dataene. Det er ikke forventet at dette dataelementet skal være synlig for en bruker av skjemaet, men kun tilgjengelig i de lagrede dataene. For eksempel: "Preoperativ screening" eller navnet på det faktiske spørreskjemaet.
 |at0028| 0..1| DV_CODED_TEXT | Har pasienten hatt kreft tidligere?
 a|
 * at0031 -> Ja 
 * at0032 -> Nei 
 * at0033 -> Ukjent 
-
-
-Navnet på dataelementet kan omformuleres til det spesifikke spørsmålet i et templat eller brukergrensesnitt. Det foreslåtte verdisettet kan tilpasses/endres i det enkelte bruksområde ved å benytte de alternative datatypene DV_TEXT eller DV_BOOLEAN.
 5+a|*Spesifikt problem eller diagnose* + 
 CLUSTER: _at0022_
 |at0004| 1..1| DV_CODED_TEXT | ICD-kode
 a|
-
-
-Koding av problem/diagnosenavnet med en terminologi foretrekkes, der det er mulig.
 |at0005| 0..1| DV_CODED_TEXT | Tilstede?
 a|
 * at0023 -> Ja 
 
 
-Navnet på dataelementet kan omformuleres til det spesifikke spørsmålet i et templat eller brukergrensesnitt. Det foreslåtte verdisettet kan tilpasses/endres i det enkelte bruksområde ved å benytte de alternative datatypene DV_TEXT eller DV_BOOLEAN.
+Settes automatisk til "Ja" ved registrering av ICD-10 kode.
 |at0040| 0..*| DV_DATE_TIME | Dato bekreftet
 |
-
-
-Dataelementet "Debut" er løst modellert for å støtte ulike måter spørsmål om tidsrom for debut av et problem eller diagnose stilles i et spørreskjema. Den spesifikke og tiltenkte semantikken defineres i et templat. For eksempel: Dato/klokkeslett brukes for dato for når diagnosen ble bekreftet. Intervall av dato/ klokkeslett brukes for å sette en tidsperiode, for eksempel mellom 1940 og 1942. Tekst brukes for spørsmålstillinger som "Rett etter en operasjon", "For en uke siden", "Opp til to uker siden", "Tre uker siden". Varighet brukes for å registrere individets alder ved debut. Intervall av varighet for å registrere tilnærmet alder ved debut.
 |at0025| 0..1| DV_TEXT | Merknad
 a|
+
+
+Ytterligere fritekstbeskrivelse av kreftdiagnose.
 |====
 == Tidligere kreftbehandling
 [options="header", cols="3,3,5,5,30"]
@@ -450,21 +409,15 @@ a|
 OBSERVATION: _openEHR-EHR-OBSERVATION.procedure_screening.v1_
 
 
-Svarene kan være selvrapporterte.
+Registrering av tidligere kreftbehandling.
 |at0034| 0..1| DV_CODED_TEXT | Kartleggingsformål
 a|
 * Tidligere_kreftbehandling (no.onk.kartlegging: 01)
-
-
-Dette dataelementet er ment for å sette en kontekst for spørsmålene, dersom man senere ønsker å gjøre spørringer på dataene. Det er ikke forventet at dette dataelementet skal være synlig for en bruker av skjemaet, men kun tilgjengelig i de lagrede dataene. For eksempel: "Preoperativ screening" eller navnet på det faktiske spørreskjemaet.
 |at0028| 0..1| DV_CODED_TEXT | Har pasient vært behandlet for kreft tidligere?
 a|
 * at0031 -> Ja 
 * at0032 -> Nei 
 * at0038 -> Ukjent 
-
-
-Navnet på dataelementet kan omformuleres til det spesifikke spørsmålet i et templat eller brukergrensesnitt. Det foreslåtte verdisettet kan tilpasses/endres i det enkelte bruksområde ved å benytte de alternative datatypene DV_TEXT eller DV_BOOLEAN.
 5+a|*Spesifikk prosedyre* + 
 CLUSTER: _at0022_
 |at0004| 1..1| DV_CODED_TEXT | Behandlingstype
@@ -475,25 +428,22 @@ a|
 * Annen onkologisk behandling (SNOMED-CT: 74964007)
 
 
-Koding av "Prosedyrenavn" med en terminologi foretrekkes der det er mulig.
+Verdisett for behandlingstype ved tidligere kreftbehandling er hentet fra KREMT.
 |at0005| 0..1| DV_CODED_TEXT | Utført?
 a|
 * at0023 -> Ja 
 
 
-Navnet på dataelementet kan omformuleres til det spesifikke spørsmålet i et templat eller brukergrensesnitt. Det foreslåtte verdisettet kan tilpasses/endres i det enkelte bruksområde ved å benytte de alternative datatypene DV_TEXT eller DV_BOOLEAN.
+Settes automatisk til "Ja" ved registrering av behandlingstype ved tidligere kreftbehandling.
 |at0037| 0..1| DV_DATE_TIME | Behandlingsstart
 |
-
-
-Dataelementet "Tidsangivelse" er med hensikt løst modellert for å støtte ulike måter å angi tidsangivelser for prosedyrer i et spørreskjema. Den konkrete semantikken defineres i templatet. For eksempel: Prosedyrens faktiske dato og/eller klokkeslett, start- og slutttid for prosedyren, et tidsintervall for når prosedyren ble gjort, varigheten av prosedyren, individets alder på tidspunktet for prosedyren, eller hvor lenge det siden den ble gjort. Kan være en deldato, for eksempel bare år, ved å bruke datatypen DV_DATE_TIME.
 |at0037| 0..1| DV_DATE_TIME | Behandlingsslutt
 |
-
-
-Dataelementet "Tidsangivelse" er med hensikt løst modellert for å støtte ulike måter å angi tidsangivelser for prosedyrer i et spørreskjema. Den konkrete semantikken defineres i templatet. For eksempel: Prosedyrens faktiske dato og/eller klokkeslett, start- og slutttid for prosedyren, et tidsintervall for når prosedyren ble gjort, varigheten av prosedyren, individets alder på tidspunktet for prosedyren, eller hvor lenge det siden den ble gjort. Kan være en deldato, for eksempel bare år, ved å bruke datatypen DV_DATE_TIME.
 |at0025| 0..1| DV_TEXT | Merknad
 a|
+
+
+Ytterligere fritekstbeskrivelse om spesifikk tidligere kreftbehandling.
 |====
 == Tidsfestet fritekst
 [options="header", cols="3,3,5,5,30"]
@@ -503,6 +453,9 @@ a|
 OBSERVATION: _openEHR-EHR-OBSERVATION.progress_note.v1_
 |at0004| 0..1| DV_TEXT | Overordnet merknad kreft -og kreftbehandling
 a|
+
+
+Overordnet fritekstbeskrivelse om tidligere kreft og kreftbehandling
 5+a|*Semistrukturert metadata dips* + 
 CLUSTER: _openEHR-EHR-CLUSTER.semistrukturert_metadata_dips.v2_
 |at0001| 0..1| DV_CODED_TEXT | Klassifisering av informasjon
@@ -522,7 +475,7 @@ a|
 * Tilfeldig funn (no.onk.henvisningsaarsak: 3)
 
 
-Koding av "Klinisk problemstilling" med en terminologi foretrekkes når mulig. Kliniske årsaker kan omfatte helseproblemer, symptomer, eller fysiske sykdomstegn. Eksempler: Helseproblemer - ønske om å slutte å røyke eller vold i hjemmet, symptomer - magesmerter eller kortpusthet, fysiske sykdomstegn - endret bevissthetsnivå. "Hovedproblemstilling" kan bli benyttet som et synonym for "Klinisk kontaktårsak" i templater.
+Det er brukt lokalt kodeverk da det ikke finnes gode SNOMED-CT koder for dette.
 |====
 == Kartleggingsspørsmål om symptomer/sykdomstegn
 [options="header", cols="3,3,5,5,30"]
@@ -530,30 +483,16 @@ Koding av "Klinisk problemstilling" med en terminologi foretrekkes når mulig. K
 |NodeId|Attr.|RM Type| Name |Description
 5+a|*Kartleggingsspørsmål om symptomer/sykdomstegn* + 
 OBSERVATION: _openEHR-EHR-OBSERVATION.symptom_sign_screening.v1_
-
-
-Svarene kan være selvrapporterte.
 |at0034| 0..1| DV_CODED_TEXT | Kartleggingsformål
 a|
 * Symptom_onk (no.onk.kartlegging: 05)
-
-
-Dette dataelementet er ment for å sette en kontekst for spørsmålene om man senere ønsker å gjøre spørringer på dataene. Det er ikke forventet at dette dataelementet skal være synlig for en bruker av skjemaet, men kun tilgjengelig i de lagrede dataene. 
-For eksempel: "Pre operativ screening" eller navnet på det faktiske spørreskjemaet.
 |at0028| 0..1| DV_CODED_TEXT | Tilstedeværelse symptomer?
 a|
 * at0031 -> Ja 
 * at0032 -> Nei 
 * at0033 -> Ukjent 
-
-
-Navnet på dataelementet kan omformuleres til det spesifikke spørsmålet i et templat eller brukergrensesnitt. Det foreslåtte verdisettet kan tilpasses/endres i det enkelte bruksområde ved å benytte de alternative datatypene DV_TEXT eller DV_BOOLEAN.
 |at0029| 0..1| DV_DATE_TIME | Tidspunkt for symptomdebut
 |
-
-
-Dataelementet "Debut" er løst modellert for å støtte ulike måter spørsmål om tidsrom for debut av et symptom eller sykdomstegn stilles i et spørreskjema. Den spesifikke og tiltenkte semantikken defineres i et templat. 
-For eksempel: Dato/klokkeslett brukes for dato for når symptomene først ble oppdaget. Intervall av dato/ klokkeslett brukes for å sette en tidsperiode, for eksempel mellom 1940 og 1942. Tekst brukes for spørsmålstillinger som "Rett etter en operasjon", "For en uke siden", "Opp til to uker siden", "Tre uker siden". Varighet brukes for å registrere individets alder ved debut. Intervall av varighet for å registrere tilnærmet alder ved debut.
 |====
 == Anamnese
 [options="header", cols="3,3,5,5,30"]
@@ -572,13 +511,10 @@ a|
 OBSERVATION: _openEHR-EHR-OBSERVATION.procedure_screening.v1_
 
 
-Svarene kan være selvrapporterte.
+Registrering av invasive prosedyrer på primærtumor før det forelå mistanke om sarkom. Liste over prosedyrer er utarbeidet i samarbeid med klinikere.
 |at0034| 0..1| DV_CODED_TEXT | Kartleggingsformål
 a|
 * Urort_primaertumor (no.onk.kartlegging: 09)
-
-
-Dette dataelementet er ment for å sette en kontekst for spørsmålene, dersom man senere ønsker å gjøre spørringer på dataene. Det er ikke forventet at dette dataelementet skal være synlig for en bruker av skjemaet, men kun tilgjengelig i de lagrede dataene. For eksempel: "Preoperativ screening" eller navnet på det faktiske spørreskjemaet.
 |at0028| 0..1| DV_CODED_TEXT | Er det utført noen invasiv prosedyre på primærtumor før det forelå mistanke om sarkom?
 a|
 * Ja (SNOMED-CT: 373066001)
@@ -586,107 +522,89 @@ a|
 * Ukjent (SNOMED-CT: 261665006)
 
 
-Navnet på dataelementet kan omformuleres til det spesifikke spørsmålet i et templat eller brukergrensesnitt. Det foreslåtte verdisettet kan tilpasses/endres i det enkelte bruksområde ved å benytte de alternative datatypene DV_TEXT eller DV_BOOLEAN.
+Verdisett kodet med SNOMED-CT, da "Nei, tumor er urørt" ikke finnes i internt verdisett.
 |at0041| 0..1| DV_TEXT | Merknad invasiv prosedyre
 a|
+
+
+Ytterligere fritekstbeskrivelse om invasive prosedyrer på primærtumor før det forelå mistanke om sarkom.
 5+a|*Spesifikk prosedyre* + 
 CLUSTER: _at0022_
 |at0004| 1..1| DV_CODED_TEXT | Prosedyrenavn
 a|
 * Finnålsaspirasjonscytologi (FNAC) (SNOMED-CT: 48635004)
-
-
-Koding av "Prosedyrenavn" med en terminologi foretrekkes der det er mulig.
 |at0005| 0..1| DV_CODED_TEXT | Utført?
 a|
 * at0023 -> Ja 
 
 
-Navnet på dataelementet kan omformuleres til det spesifikke spørsmålet i et templat eller brukergrensesnitt. Det foreslåtte verdisettet kan tilpasses/endres i det enkelte bruksområde ved å benytte de alternative datatypene DV_TEXT eller DV_BOOLEAN.
+Settes automatisk til "Ja" ved registrering av prosedyre.
 5+a|*Spesifikk prosedyre #2* + 
 CLUSTER: _at0022_
 |at0004| 1..1| DV_CODED_TEXT | Prosedyrenavn
 a|
 * Nålebiopsi (grovnålsbiopsi/pistolbiopsi) (SNOMED-CT: 129249002)
-
-
-Koding av "Prosedyrenavn" med en terminologi foretrekkes der det er mulig.
 |at0005| 0..1| DV_CODED_TEXT | Utført?
 a|
 * at0023 -> Ja 
 
 
-Navnet på dataelementet kan omformuleres til det spesifikke spørsmålet i et templat eller brukergrensesnitt. Det foreslåtte verdisettet kan tilpasses/endres i det enkelte bruksområde ved å benytte de alternative datatypene DV_TEXT eller DV_BOOLEAN.
+Settes automatisk til "Ja" ved registrering av prosedyre.
 5+a|*Spesifikk prosedyre #3* + 
 CLUSTER: _at0022_
 |at0004| 1..1| DV_CODED_TEXT | Prosedyrenavn
 a|
 * Åpen biopsi (SNOMED-CT: 119283008)
-
-
-Koding av "Prosedyrenavn" med en terminologi foretrekkes der det er mulig.
 |at0005| 0..1| DV_CODED_TEXT | Utført?
 a|
 * at0023 -> Ja 
 
 
-Navnet på dataelementet kan omformuleres til det spesifikke spørsmålet i et templat eller brukergrensesnitt. Det foreslåtte verdisettet kan tilpasses/endres i det enkelte bruksområde ved å benytte de alternative datatypene DV_TEXT eller DV_BOOLEAN.
+Settes automatisk til "Ja" ved registrering av prosedyre.
 5+a|*Spesifikk prosedyre #4* + 
 CLUSTER: _at0022_
 |at0004| 1..1| DV_CODED_TEXT | Prosedyrenavn
 a|
 * Pipelle (SNOMED-CT: 134279003)
-
-
-Koding av "Prosedyrenavn" med en terminologi foretrekkes der det er mulig.
 |at0005| 0..1| DV_CODED_TEXT | Utført?
 a|
 * at0023 -> Ja 
 
 
-Navnet på dataelementet kan omformuleres til det spesifikke spørsmålet i et templat eller brukergrensesnitt. Det foreslåtte verdisettet kan tilpasses/endres i det enkelte bruksområde ved å benytte de alternative datatypene DV_TEXT eller DV_BOOLEAN.
+Settes automatisk til "Ja" ved registrering av prosedyre.
 5+a|*Spesifikk prosedyre #5* + 
 CLUSTER: _at0022_
 |at0004| 1..1| DV_CODED_TEXT | Prosedyrenavn
 a|
 * Uterin abrasio (SNOMED-CT: 1082411000202100)
-
-
-Koding av "Prosedyrenavn" med en terminologi foretrekkes der det er mulig.
 |at0005| 0..1| DV_CODED_TEXT | Utført?
 a|
 * at0023 -> Ja 
 
 
-Navnet på dataelementet kan omformuleres til det spesifikke spørsmålet i et templat eller brukergrensesnitt. Det foreslåtte verdisettet kan tilpasses/endres i det enkelte bruksområde ved å benytte de alternative datatypene DV_TEXT eller DV_BOOLEAN.
+Settes automatisk til "Ja" ved registrering av prosedyre.
 5+a|*Spesifikk prosedyre #6* + 
 CLUSTER: _at0022_
 |at0004| 1..1| DV_CODED_TEXT | Prosedyrenavn
 a|
 * Reseksjon (SNOMED-CT: 65801008)
-
-
-Koding av "Prosedyrenavn" med en terminologi foretrekkes der det er mulig.
 |at0005| 0..1| DV_CODED_TEXT | Utført?
 a|
 * at0023 -> Ja 
 
 
-Navnet på dataelementet kan omformuleres til det spesifikke spørsmålet i et templat eller brukergrensesnitt. Det foreslåtte verdisettet kan tilpasses/endres i det enkelte bruksområde ved å benytte de alternative datatypene DV_TEXT eller DV_BOOLEAN.
+Settes automatisk til "Ja" ved registrering av prosedyre.
 5+a|*Spesifikk prosedyre #7* + 
 CLUSTER: _at0022_
 |at0004| 1..1| DV_CODED_TEXT | Prosedyrenavn
 a|
 * Stansebiopsi (SNOMED-CT: 68660007)
-
-
-Koding av "Prosedyrenavn" med en terminologi foretrekkes der det er mulig.
 |at0005| 0..1| DV_CODED_TEXT | Utført?
 a|
 * at0023 -> Ja 
 
 
-Navnet på dataelementet kan omformuleres til det spesifikke spørsmålet i et templat eller brukergrensesnitt. Det foreslåtte verdisettet kan tilpasses/endres i det enkelte bruksområde ved å benytte de alternative datatypene DV_TEXT eller DV_BOOLEAN.
+Settes automatisk til "Ja" ved registrering av prosedyre.
 |====
 == ECOG funksjonsstatus
 [options="header", cols="3,3,5,5,30"]
@@ -710,22 +628,14 @@ a|
 |NodeId|Attr.|RM Type| Name |Description
 5+a|*Problem/diagnose (inkl TNM)_01* + 
 EVALUATION: _openEHR-EHR-EVALUATION.problem_diagnosis.v1_
-
-
-Det er i praksis ikke lett å oppnå et klart skille mellom et problem og en diagnose. I klinisk dokumentasjon med denne arketypen ses problem og diagnose som et kontinuum, med økende krav til detaljer og støttende evidens for å underbygge en diagnose.
 |at0002| 1..1| DV_CODED_TEXT | Problem/diagnosenavn
 a|
 * Neoplastisk sykdom (SNOMED-CT: 55342001)
 
 
-Klassifiserer primærtumor som en neoplastisk sykdom for gruppering på tvers av kreftformene. 55342001 | neoplastisk sykdom |
+Klassifiserer primærtumor som en neoplastisk sykdom for gruppering på tvers av kreftformene med SNOMED-CT kode 55342001 - Neoplastic disease (disorder). Dermed dekkes både maligne, benigne og usikker benigne/maligne tumorer.
 |at0009| 0..1| DV_TEXT | Overordnet merknad om diagnose/utbredelse ved diagnosetidspunkt
 a|
-
-
-Brukes i Sarkom med endret navn til "Merknad" 
-
-Brukes til å gi bakgrunn og kontekst, inkludert utvikling, episoder eller forverringer, fremgang og alle andre relevante detaljer, om problemet eller diagnosen.
 |at0012| 0..1| DV_CODED_TEXT | Anatomisk kategori
 a|
 * Ben (SNOMED-CT: 306721000)
@@ -736,31 +646,39 @@ a|
 * Primærtumor ukjent (SNOMED-CT: 87100004)
 
 
-Koding av navnet på den anatomiske lokaliseringen ved hjelp av en terminologi er foretrukket når dette er mulig. 
-Bruk dette dataelementet for å registrere prekoordinerte anatomiske lokaliseringer. Dersom behovene for å registrere anatomisk sted bestemmes i applikasjonen eller trenger større grad av kompleksitet som f.eks. relativ lokalisering, er det anbefalt å bruke CLUSTER.anatomical_location eller CLUSTER.relative_location innenfor SLOTet "Strukturert anatomisk lokalisering" i denne arketypen. Dette dataelementet kan ha ubegrenset antall forekomster, for å gjøre det mulig å registrere kliniske scenarier som f.eks. å beskrive et utslett som opptrer flere steder på kroppen, men der alle andre attributter er identiske. Dersom den anatomiske lokaliseringen inkluderes i feltet "Problem/diagnosenavn" via prekoordinerte koder blir dette dataelementet overflødig.
+Verdisett for anatomiske kategorier er utarbeidet i samarbeid med klinikere.
 5+a|*Anatomisk lokalisering* + 
 CLUSTER: _openEHR-EHR-CLUSTER.anatomical_location.v1_
+
+
+Occurance satt (0..*) ettersom diagnose kan være multifokal (multiple primærtumorer lokalisert i ulike organer).
+
+
 |at0001| 1..1| DV_CODED_TEXT | Lokasjon
 a|
 * test (SNOMED-CT: 1)
+
+
+Verdisett for anatomisk lokasjon av primærtumor er utarbeidet i samarbeid med klinikere. Subsett av lokasjoner tilgjengeliggjøres i nedtrekkslisten basert på valg i "Anatomisk kategori". 
+
+Verdisett er både kodet med SNOMED-CT og NORPAT-T.
 |at0065| 0..*| DV_CODED_TEXT | Spesifikt sted
 a|
 * test (SNOMED-CT: 1)
 
 
-Brukes tilå øke presisjonen ved spesifisering av kroppsstedet, dersom påkrevd. For eksempel den øvre høyre kvadranten eller McBurneys punkt på bukveggen, eller interfalangealleddet på stortåen. Dersom dataelementet "Navn på kroppssted" er registrert ved hjelp av prekoordinerte termer som omfatter det spesifikke stedet er dette dataelementet overflødig. I de fleste tilfeller vil dette være ett enkelt sted på kroppen. Dataelementet åpner for flere forekomster i de sjeldne tilfellene der man trenger å angi et spesifikt anatomisk sted som omfatter to eller flere sammenhengende spesifikke steder. For eksempel for å beskrive det spesifikke stedet en svulst strekker seg over andre, tredje og fjerde ribben.
+Verdisett for spesifisering av anatomisk lokasjon av primærtumor er utarbeidet i samarbeid med klinikere. Subsett av spesifikke lokasjoner tilgjengeliggjøres i nedtrekkslisten basert på valg i "Lokasjon". 
+
+Verdisett er både kodet med SNOMED-CT og NORPAT-T.
 |at0002| 0..1| DV_CODED_TEXT | Side
 a|
 * at0003 -> Venstre 
 * at0004 -> Høyre 
-
-
-Hvis den identifiserte kroppssiden ikke har noen lateralitet, bør dette datalementet stå tomt. Hvis dataelementet "Navn på kroppsted" bruker prekoordinerte termer som inkluderer lateralitet, er dette dataelementet overflødig.
 |at0023| 0..1| DV_TEXT | Merknad
 a|
 
 
-B
+Ytterligere fritekstbeskrivelse av anatomisk lokasjon av primærtumor som ikke er omfattet av andre felt.
 |at0078| 0..1| DV_CODED_TEXT | Årsak
 a|
 * Stråleindusert (SNOMED-CT: 1340012009)
@@ -784,21 +702,30 @@ Benyttes inntil videre da det det kan være at SJK prosjektet har avdekket en ma
 |at0003| 0..1| DV_CODED_TEXT | Multifokal tumor
 a|
 * Multifokal tumor (SNOMED-CT: 399506006)
+
+
+Angir at det forekommer flere primærtumorer med samme morfologi. 
 5+a|*Klinisk grunnlag - morfologi* + 
 CLUSTER: _openEHR-EHR-CLUSTER.clinical_evidence.v1_
-|at0003| 0..1| DV_CODED_TEXT | Morfologisk diagnose
+
+
+Registerering av morfologisk diagnose og resultater fra histopatologiske undersøkelser.
+|at0003| 0..1| DV_CODED_TEXT | Grunnlag
+a|
+* Morphologic finding (finding) (SNOMED-CT: 72724002)
+|at0004| 0..1| DV_TEXT | Merknad morfologisk diagnose
+a|
+
+
+Ytterligere fritekstbeskrivelse av morfologisk diagnose.
+|at0005| 0..1| DV_CODED_TEXT | Morfologisk diagnose
 a|
 * test (no.onk.morfologi.sarkom: 1)
 
 
-Morfologisk diagnose settes på bakgrunn av kunnskapsbasen som er utviklet for Sarkomkreft. 
-|at0004| 0..1| DV_TEXT | Merknad morfologisk diagnose
-a|
+Verdisett (kunnskapsbase) for morfologiske diagnoser relatert til ben- og bløtvevssvulster er utarbeidet i samarbeid med klinikere. Diagnoser er kodet med NORPAT og ICD-O, samt kategorisert som malign, benign eller usikker malign/benign.
 |at0006| 0..1| DV_DATE_TIME | Diagnosedato (dato utførelse diagnostisk undersøkelse)
 |
-
-
-For eksempel: Datoen da funnet ble gjort eller gjort tilgjengelig for klinikeren.
 |at0022| 0..1| DV_CODED_TEXT | Diagnostisk metode
 a|
 * Biopsi (SNOMED-CT: 86273004)
@@ -811,16 +738,13 @@ a|
 BNA (18.mars 2025): Er det ikke feil terminologi id på dette feltet? Det står NORPAT, men skal vel være SNOMED-CT?
 |at0001| 0..1| DV_TEXT | Merknad diagnostisk metode
 a|
+
+
+Ytterligere fritekstbeskrivelse av utredningsmetode
 5+a|*Prøvemateriale* + 
 CLUSTER: _openEHR-EHR-CLUSTER.specimen.v1_
-
-
-For eksempel kroppsvev eller kroppsvæske.
 |at0001| 0..1| DV_TEXT | Preparatnummer
 a|
-
-
-I noen sammenhenger, som HL7 og IHE, kalt "Accession Identifier", mens et norsk synonym er "Prøvenummer". Prøvebeholdere, for eksempel vakuumglass eller vevskassetter, har egne IDer som registreres i elementet "BeholderID" i arketypen Prøvebeholder.
 |at0007| 0..1| DV_CODED_TEXT | Prøvetakingsmetode
 a|
 * Finnålsaspirasjonscytologi (FNAC) (SNOMED-CT: 48635004)
@@ -830,9 +754,6 @@ a|
 * Uterin abrasio (SNOMED-CT: 1082411000202100)
 * Eksisjonsbiopsi (SNOMED-CT: 8889005)
 * Stansebiopsi (SNOMED-CT: 68660007)
-
-
-For eksempel venepunksjon, biopsi eller reseksjon. Koding av prøvetakingsmetoden med en terminologi er foretrukket, når det er mulig. Dersom prøvetakingsmetoden er inkludert i "Type prøvemateriale" gjennom bruk av prekoordinerte koder blir dette elementet overflødig.
 5+a|*WHO histologisk grad av bensarkom* + 
 CLUSTER: _openEHR-EHR-CLUSTER.who_grade_bone_sarcoma.v1_
 |at0001| 0..1| DV_CODED_TEXT | Grad
@@ -842,19 +763,12 @@ a|
 * at0006 -> Grad 3 (høygradig malign) 
 5+a|*FNCLCC graderingssystem* + 
 CLUSTER: _openEHR-EHR-CLUSTER.fnclcc.v1_
-
-
-FNCLCC - Fédération Nationale des Centres de Lutte Contre le Cancer.
 |at0017| 0..1| DV_CODED_TEXT | Histologisk grad
 a|
 * at0022 -> GX 
 * at0018 -> Grad 1 
 * at0019 -> Grad 2 
 * at0020 -> Grad 3 
-
-
-I klinisk praksis for bløtvevssarkomer, blir 'Histologisk grad'-resultatet fra arketypen ofte gjenbrukt for å fylle ut dataelementet 'Histopatologisk gradering (G)' i arketypene TNM-klassifikasjon klinisk (CLUSTER.tnm) og TNM-klassifikasjon patologi (CLUSTER.tnm-pathological.v1).
-
 5+a|*Modifiserte NIH-kriterier for risikovurdering av GIST* + 
 CLUSTER: _openEHR-EHR-CLUSTER.gist_modified_nih.v1_
 
@@ -868,6 +782,9 @@ a|
 * at0024 -> Høy risiko 
 5+a|*Annen klassifisering sarkom* + 
 CLUSTER: _openEHR-EHR-CLUSTER.annen_klassifisering_sarkom_sjk.v1_
+
+
+Benyttes i de tilfeller hvor etablerte graderinger ikke kan benyttes, verdisett i henhold til Kreftregisteret.
 |at0001| 0..1| DV_CODED_TEXT | Klassifisering
 a|
 * at0002 -> Entiteten graderes ikke 
@@ -878,9 +795,6 @@ a|
 * at0007 -> Høygradig 
 5+a|*FIGO-stadium for gynekologisk kreft* + 
 CLUSTER: _openEHR-EHR-CLUSTER.figo_staging_cancer.v1_
-
-
-FIGO - The International Federation of Gynecology and Obstetrics.
 |at0002| 0..1| DV_CODED_TEXT | FIGO-stadium
 a|
 * Stadium I (no.onk.figo: 1)
@@ -889,14 +803,17 @@ a|
 * Stadium IV (no.onk.figo: 4)
 
 
-Koding med en FIGO-stadium som er passende for den gynekologiske kreften som klassifiseres er forventet. For eksempel: "IIA" eller "IVB".
+FIGO-stadium kan angis ved sarkom i kvinnelige genitalia. 
 5+a|*Problem/diagnose detaljer* + 
 CLUSTER: _openEHR-EHR-CLUSTER.problem_diagnosis_dips.v1_
 
 
-Benyttes for å sette ICD10 koder for problemer hvor det er mer aktuelt å bruke overordnet kode på problem/diagnosenavn. 
+Benyttes for å sette ICD-10 koder for problemer hvor det er mer aktuelt å bruke overordnet kode på problem/diagnosenavn. 
 |at0001| 0..1| DV_CODED_TEXT | ICD-10
 a|
+
+
+Settes automatisk basert på registreringer av morfologisk diagnose og anatomisk lokalisasjon av primærtumor. 
 |at0003| 0..1| DV_TEXT | Merknad
 a|
 5+a|*Problem/diagnose-kvalifikator* + 
@@ -914,7 +831,7 @@ a|
 * at0097 -> Residivert 
 
 
-For eksempel for å spore tilhelingen av en mellomørebetennelse.
+Settes automatisk som "Residiviert" når "Aktuell tumorhendelse" = "Lokalt residiv (med eller uten metastase(r))" eller "Kun metastase(r)".
 5+a|*Klinisk grunnlag - diameter primærtumor* + 
 CLUSTER: _openEHR-EHR-CLUSTER.clinical_evidence.v1_
 |at0003| 0..1| DV_CODED_TEXT | Grunnlag
@@ -923,40 +840,25 @@ a|
 * Length dimension of neoplasm (observable entity) (SNOMED-CT: 263605001)
 
 
-Det anbefales å kode "Funn" med en terminologi, der det er mulig. For eksempel "Mantoux test", "AFP nivå", "Tumorstørrelse", "Genetisk test", "BRCA1 test", "Histopatologisvar", "Fysisk funn", "Funn ved operasjon", "FIGO stadium", "Symptom", "Tumorgradering", "Klinisk inntrykk". Dersom grunnlaget er tilstrekkelig identifisert i "Resultat" eller "Strukturert resultat" kan dette elementet være overflødig, og har derfor blitt satt som valgfritt.
-|at0005| 0..1| DV_QUANTITY | Største diameter
+Settes automatisk til "Primary tumor size (observable entity)" eller "Length dimension of neoplasm (observable entity)" når "Aktuell tumorhendelse" er hhv = "Primærtumor (med eller uten metastase(r))" eller "Lokalt residiv (med eller uten metastase(r))".
+5+a|*Fysiske dimensjoner* + 
+CLUSTER: _openEHR-EHR-CLUSTER.physical_dimensions.v1_
+|at0052| 0..1| DV_QUANTITY | Største diameter
 |
-
-
-For eksempel "11 mm", "13 µg/L", "2.5 ml" or "BRCA1 positiv". "Resultat" kan bli kodet med en terminologi der det er passende.
-|at0005| 0..1| DV_QUANTITY | Diameter nr.2
+|at0052| 0..1| DV_QUANTITY | Diameter nr.2
 |
-
-
-For eksempel "11 mm", "13 µg/L", "2.5 ml" or "BRCA1 positiv". "Resultat" kan bli kodet med en terminologi der det er passende.
-|at0005| 0..1| DV_QUANTITY | Diameter nr.3
+|at0052| 0..1| DV_QUANTITY | Diameter nr.3
 |
-
-
-For eksempel "11 mm", "13 µg/L", "2.5 ml" or "BRCA1 positiv". "Resultat" kan bli kodet med en terminologi der det er passende.
 |at0022| 0..1| DV_CODED_TEXT | Utredningsmetode
 a|
 * CT (SNOMED-CT: 77477000)
 * MR (SNOMED-CT: 113091000)
 * Patologi (SNOMED-CT: 108257001)
-
-
-Metoden bør vurderes kodet med en terminologi der dette er mulig. For eksempel fysisk undersøkelse, røntgen thorax, patologisvar, koloskopi.
-|at0023| 0..1| DV_TEXT | Kommentar
-a|
 5+a|*Klinisk grunnlag - bløtvevskomponent* + 
 CLUSTER: _openEHR-EHR-CLUSTER.clinical_evidence.v1_
 |at0003| 0..1| DV_CODED_TEXT | Grunnlag
 a|
 * Depth of direct invasion by neoplasm (observable entity) (SNOMED-CT: 396236002)
-
-
-Det anbefales å kode "Funn" med en terminologi, der det er mulig. For eksempel "Mantoux test", "AFP nivå", "Tumorstørrelse", "Genetisk test", "BRCA1 test", "Histopatologisvar", "Fysisk funn", "Funn ved operasjon", "FIGO stadium", "Symptom", "Tumorgradering", "Klinisk inntrykk". Dersom grunnlaget er tilstrekkelig identifisert i "Resultat" eller "Strukturert resultat" kan dette elementet være overflødig, og har derfor blitt satt som valgfritt.
 |at0005| 0..1| DV_CODED_TEXT | Bløtvevskomponent
 a|
 * Intraossøs tumor (SNOMED-CT: 568051000202102)
@@ -965,7 +867,7 @@ a|
 * Ikke mulig å klassifisere (SNOMED-CT: 397376003)
 
 
-For eksempel "11 mm", "13 µg/L", "2.5 ml" or "BRCA1 positiv". "Resultat" kan bli kodet med en terminologi der det er passende.
+Verdisett hentet fra KREMT.
 5+a|*Klinisk grunnlag - dybde* + 
 CLUSTER: _openEHR-EHR-CLUSTER.clinical_evidence.v1_
 |at0003| 0..1| DV_CODED_TEXT | Grunnlag
@@ -985,14 +887,11 @@ a|
 * Ukjent (SNOMED-CT: 261665006)
 
 
-For eksempel "11 mm", "13 µg/L", "2.5 ml" or "BRCA1 positiv". "Resultat" kan bli kodet med en terminologi der det er passende.
+Verdisett hentet fra KREMT.
 |at0073| 0..1| DV_CODED_TEXT | Diagnostisk sikkerhet
 a|
 * at0074 -> Mistenkt 
 * at0076 -> Bekreftet 
-
-
-Hvis et alternativt verdisett er nødvendig, kan disse verdiene legges til DV_TEXT-datatypen i et templat.
 |at0070| 0..1| DV_DATE_TIME | Sist oppdatert
 |
 |====
@@ -1002,65 +901,41 @@ Hvis et alternativt verdisett er nødvendig, kan disse verdiene legges til DV_TE
 |NodeId|Attr.|RM Type| Name |Description
 5+a|*Kartleggingsspørsmål om problemer eller diagnoser* + 
 OBSERVATION: _openEHR-EHR-OBSERVATION.problem_screening.v1_
-
-
-Svarene kan være selvrapporterte.
 |at0034| 0..1| DV_CODED_TEXT | Kartleggingsformål
 a|
 * Sarkom (no.onk.kart.lokalt.sarkom: 01)
-
-
-Dette dataelementet er ment for å sette en kontekst for spørsmålene, dersom man senere ønsker å gjøre spørringer på dataene. Det er ikke forventet at dette dataelementet skal være synlig for en bruker av skjemaet, men kun tilgjengelig i de lagrede dataene. For eksempel: "Preoperativ screening" eller navnet på det faktiske spørreskjemaet.
 5+a|*Spesifikt problem eller diagnose* + 
 CLUSTER: _at0022_
 |at0004| 1..1| DV_CODED_TEXT | Problem/diagnosenavn
 a|
 * Presence of metastatic discontinuous spread of primary malignant neoplasm (observable entity) (SNOMED-CT: 1730561000004100)
-
-
-Koding av problem/diagnosenavnet med en terminologi foretrekkes, der det er mulig.
 |at0005| 0..1| DV_CODED_TEXT | Skipmetastase?
 a|
 * Ja (SNOMED-CT: 373066001)
 * Nei (SNOMED-CT: 373067005)
 * Ukjent (SNOMED-CT: 261665006)
 * Ikke mulig å klassifisere (SNOMED-CT: 1156316003)
-
-
-Navnet på dataelementet kan omformuleres til det spesifikke spørsmålet i et templat eller brukergrensesnitt. Det foreslåtte verdisettet kan tilpasses/endres i det enkelte bruksområde ved å benytte de alternative datatypene DV_TEXT eller DV_BOOLEAN.
 5+a|*Spesifikt problem eller diagnose (2)* + 
 CLUSTER: _at0022_
 |at0004| 1..1| DV_CODED_TEXT | Problem/diagnosenavn
 a|
 * Pathological fracture (disorder) (SNOMED-CT: 268029009)
-
-
-Koding av problem/diagnosenavnet med en terminologi foretrekkes, der det er mulig.
 |at0005| 0..1| DV_CODED_TEXT | Patologisk fraktur?
 a|
 * Ja (SNMED-CT: 373066001)
 * Nei (SNMED-CT: 373067005)
 * Ukjent (SNMED-CT: 261665006)
 * Ikke mulig å klassifisere (SNMED-CT: 1156316003)
-
-
-Navnet på dataelementet kan omformuleres til det spesifikke spørsmålet i et templat eller brukergrensesnitt. Det foreslåtte verdisettet kan tilpasses/endres i det enkelte bruksområde ved å benytte de alternative datatypene DV_TEXT eller DV_BOOLEAN.
 5+a|*Spesifikt problem eller diagnose (3)* + 
 CLUSTER: _at0022_
 |at0004| 1..1| DV_CODED_TEXT | Problem/diagnosenavn
 a|
 * Tumor invasion finding (finding) (SNOMED-CT: 373379001)
-
-
-Koding av problem/diagnosenavnet med en terminologi foretrekkes, der det er mulig.
 |at0005| 0..1| DV_CODED_TEXT | Infiltrasjon utover utgangsorgan
 a|
 * at0023 -> Ja 
 * at0024 -> Nei 
 * at0027 -> Ukjent 
-
-
-Navnet på dataelementet kan omformuleres til det spesifikke spørsmålet i et templat eller brukergrensesnitt. Det foreslåtte verdisettet kan tilpasses/endres i det enkelte bruksområde ved å benytte de alternative datatypene DV_TEXT eller DV_BOOLEAN.
 |====
 == problem_oncology_lymph_node_sjk
 == Regional lymfeknutemetastase_10
@@ -1071,63 +946,65 @@ Navnet på dataelementet kan omformuleres til det spesifikke spørsmålet i et t
 EVALUATION: _openEHR-EHR-EVALUATION.problem_diagnosis.v1_
 
 
-Det er i praksis ikke lett å oppnå et klart skille mellom et problem og en diagnose. I klinisk dokumentasjon med denne arketypen ses problem og diagnose som et kontinuum, med økende krav til detaljer og støttende evidens for å underbygge en diagnose.
+Registrering av detaljer om regionale lymfeknutemetastaser. 
+
+"Problem/diagnosenavn" er kodet med SNOMED-CT kode 94392001 - Metastatic malignant neoplasm to lymph node (disorder) og "Variant" er kodet med SNOMED-CT kode 410674003 - Regional (qualifier value).
+
+En instans av arketypen per regionale lymfeknutemetastase.
 |at0002| 1..1| DV_CODED_TEXT | Regional lymfeknutemetastase
 a|
 * Metastatic malignant neoplasm to lymph node (disorder) (SNOMED-CT: 94392001)
 
 
-Bruker SNOMED-CT koden 399374009 - Regional lymph node metastasis present (finding), for å klassifisisere problemet. 
+Settes automatisk til 94392001 - Metastatic malignant neoplasm to lymph node (disorder) ved registrering av "Lokasjon".
+
+
+ 
 |at0079| 0..1| DV_CODED_TEXT | Variant
 a|
 * Regional (qualifier value) (SNOMED-CT: 410674003)
 
 
-Designkommentar:
-Denne blir i Brystkreft brukt til ICD10 koder for regional lymfeknutemetastase. 
-Ved andre kreftformer kan det være at denne er overflødig.
+Settes automatisk til 410674003 - Regional (qualifier value) ved registrering av "Lokasjon".
+5+a|*Anatomisk lokalisering* + 
+CLUSTER: _openEHR-EHR-CLUSTER.anatomical_location.v1_
+|at0001| 1..1| DV_TEXT | Lokasjon
+a|
+
+
+Lokasjon av regional lymfeknutemetastase angis i fritekst.
+|at0002| 0..1| DV_CODED_TEXT | Side
+a|
+* at0003 -> Venstre 
+* at0004 -> Høyre 
 5+a|*Utredningsmetode regionale lymfeknutemetastaser* + 
 CLUSTER: _openEHR-EHR-CLUSTER.clinical_evidence.v1_
 |at0003| 0..1| DV_CODED_TEXT | Grunnlag
 a|
 * Metastatic malignant neoplasm to lymph node (disorder) (SNOMED-CT: 94392001)
+
+
+Settes automatisk til 94392001 - Metastatic malignant neoplasm to lymph node (disorder) ved registrering av "Lokasjon".
+
 |at0006| 0..1| DV_DATE_TIME | Dato
 |
 
 
-Benyttes i Sarkom for dato den regionale lymfeknutemetastasen ble påvist. 
-
-For eksempel når en klinisk undersøkelse ble gjort. For laboratorieanalyser eller bildediagnostikk er dette dato/tid for når prøven eller bildet ble tatt.
+For å angi dato da regionale lymfeknutemetastase ble påvist.
 |at0022| 0..*| DV_CODED_TEXT | Metode
 a|
 * Biopsi (SNOMED-CT: 86273004)
 * Operasjonspreparat (SNOMED-CT: 387713003)
 * Radiologi (SNOMED-CT: 363679005)
 * Klinisk vurdering (SNOMED-CT: 58147004)
-
-
-Metoden bør vurderes kodet med en terminologi der dette er mulig. For eksempel fysisk undersøkelse, røntgen thorax, patologisvar, koloskopi.
-5+a|*Anatomisk lokalisering* + 
-CLUSTER: _openEHR-EHR-CLUSTER.anatomical_location.v1_
-
-
-Bryst benytter ikke anatomi på denne registreringen. Sarkom har anatomisk lokalisering. Da er det en anatomi per regionale lymfeknutemetastaser. 
-
-Dersom f.eks. bryst skal registrere anatomi vil det være aktuelt å repetere anatomisk 
-|at0001| 1..1| DV_TEXT | Lokasjon
-a|
-
-
-Angir hvor den regionale lymfeknutemetastasen ble funnet. 
-Brystkreft bruker p.t ingen anatomisk lokalisering. Den er da implisitt til aksille. 
-
-Koden for annet kroppsted er 
-74964007 - annen (qualifier value) 
-|at0002| 0..1| DV_CODED_TEXT | Side
-a|
-* at0003 -> Venstre 
-* at0004 -> Høyre 
 |at0023| 0..1| DV_TEXT | Merknad
+a|
+
+
+Ytterligere fritekstbeskrivelse av funnet.
+5+a|*Problem/diagnose detaljer* + 
+CLUSTER: _openEHR-EHR-CLUSTER.problem_diagnosis_dips.v1_
+|at0001| 0..1| DV_CODED_TEXT | ICD-10
 a|
 |at0070| 0..1| DV_DATE_TIME | Sist oppdatert
 |
@@ -1141,72 +1018,61 @@ a|
 EVALUATION: _openEHR-EHR-EVALUATION.problem_diagnosis.v1_
 
 
-Detaljer om funnet av regional lymfeknutemetastase (cN). 
-Designkommentar:
-Dukker opp om M er annet enn 0 eller X
+Registrering av detaljer om andre regionale metastaser. 
+
+"Problem/diagnosenavn" er kodet med SNOMED-CT kode 128462008 - Metastatic malignant neoplasm (disorder) og "Variant" er kodet med SNOMED-CT kode 410674003 - Regional (qualifier value).
+
+En instans av arketypen per annen regional metastase.
 |at0002| 1..1| DV_CODED_TEXT | Metastase
 a|
 * Metastatic malignant neoplasm (disorder) (SNOMED-CT: 128462008)
 
 
-Designkommentar:
-Denne vises ikke i skjermbildet. 
-Bruker disorder kode for metastase. 
-Setter i variant om det er regional eller fjernmetastase.
+Settes automatisk til 128462008 - Metastatic malignant neoplasm (disorder) ved registrering av "Lokasjon".
 |at0079| 0..1| DV_CODED_TEXT | Variant
 a|
 * Regional (qualifier value) (SNOMED-CT: 410674003)
 
 
-Designkommentar:
-Anatomisk lokalisering av fjernmetastasen. Lagrer direktelokalisasjon av fjernmetastasen. Hvis ikke koden ligger her må man skrive det inn i fritekst.
-Koden for disse er:
-410674003	Regional (qualifier value)
-261007001	Distant (qualifier value)
+Settes automatisk til 410674003 - Regional (qualifier value) ved registrering av "Lokasjon".
+5+a|*Anatomisk lokalisering* + 
+CLUSTER: _openEHR-EHR-CLUSTER.anatomical_location.v1_
+|at0001| 1..1| DV_TEXT | Lokasjon
+a|
 
+
+Lokasjon av annen regional metastase angis i fritekst.
+|at0002| 0..1| DV_CODED_TEXT | Side
+a|
+* at0003 -> Venstre 
+* at0004 -> Høyre 
 5+a|*Utredning metastase* + 
 CLUSTER: _openEHR-EHR-CLUSTER.clinical_evidence.v1_
-
-
-Designkommentar:
-Hvis det skal beskrives metode og dato per kroppsdel metastasen befinner seg må denne gjentas.
 |at0003| 0..1| DV_CODED_TEXT | Grunnlag
 a|
 * Metastatic malignant neoplasm (disorder) (SNOMED-CT: 128462008)
 
 
-Designkommentar:
-Denne visis ikke i skjermbildet. 
+Settes automatisk til 128462008 - Metastatic malignant neoplasm (disorder) ved registrering av "Lokasjon".
 |at0006| 0..1| DV_DATE_TIME | Dato
 |
 
 
-Designkommentar:
-Dato for funn av metastase
+For å angi dato da annen regional metastase ble påvist.
 |at0022| 0..*| DV_CODED_TEXT | Metode
 a|
 * Biopsi (SNOMED-CT: 86273004)
 * Operasjonspreparat (SNOMED-CT: 387713003)
 * Radiologi (SNOMED-CT: 363679005)
 * Klinisk vurdering (SNOMED-CT: 58147004)
-
-
-Designkommentar:
-Typen undersøkelse eller utredning som er utført for å komme fram til funn av fjernmetastasen.
-Her er det tenkt at man kan ha flere utredningsmetoder. 
-5+a|*Anatomisk lokalisering* + 
-CLUSTER: _openEHR-EHR-CLUSTER.anatomical_location.v1_
-
-
-Designkommentar:
-Dette clusteret må gjentas for hver kroppssted metastasen befinner seg.
-|at0001| 1..1| DV_TEXT | Lokasjon
-a|
-|at0002| 0..1| DV_CODED_TEXT | Side
-a|
-* at0003 -> Venstre 
-* at0004 -> Høyre 
 |at0023| 0..1| DV_TEXT | Merknad
+a|
+
+
+Ytterligere fritekstbeskrivelse av funnet.
+5+a|*Problem/diagnose detaljer* + 
+CLUSTER: _openEHR-EHR-CLUSTER.problem_diagnosis_dips.v1_
+|at0001| 0..1| DV_CODED_TEXT | ICD-10
 a|
 |at0070| 0..1| DV_DATE_TIME | Sist oppdatert
 |
@@ -1219,65 +1085,29 @@ a|
 EVALUATION: _openEHR-EHR-EVALUATION.problem_diagnosis.v1_
 
 
-Detaljer om funnet av regional lymfeknutemetastase (cN). 
-Designkommentar:
-Dukker opp om M er annet enn 0 eller X
+Registrering av detaljer om fjernmetastaser.
+
+"Problem/diagnosenavn" er kodet med SNOMED-CT kode 94392001 - Metastatic malignant neoplasm to lymph node (disorder) og "Variant" er kodet med 261007001 - Distant (qualifier value).
+
+
+En instans av arketypen per fjernmetastase.
 |at0002| 1..1| DV_CODED_TEXT | Metastase
 a|
 * Metastatic malignant neoplasm (disorder) (SNOMED-CT: 128462008)
 
 
-Designkommentar:
-Denne vises ikke i skjermbildet. 
-Bruker disorder kode for metastase. 
-Setter i variant om det er regional eller fjernmetastase.
+Settes automatisk til 128462008 - Metastatic malignant neoplasm (disorder) ved registrering av "Lokasjon".
 |at0079| 0..1| DV_CODED_TEXT | Variant
 a|
 * Distant (qualifier value) (SNOMED-CT: 261007001)
 
 
-Designkommentar:
-Anatomisk lokalisering av fjernmetastasen. Lagrer direktelokalisasjon av fjernmetastasen. Hvis ikke koden ligger her må man skrive det inn i fritekst.
-Koden for disse er:
-410674003	Regional (qualifier value)
-261007001	Distant (qualifier value)
-
-5+a|*Utredning metastase* + 
-CLUSTER: _openEHR-EHR-CLUSTER.clinical_evidence.v1_
+Settes automatisk til 261007001 - Distant (qualifier value) ved registrering av "Lokasjon".
 
 
-Designkommentar:
-Hvis det skal beskrives metode og dato per kroppsdel metastasen befinner seg må denne gjentas.
-|at0003| 0..1| DV_CODED_TEXT | Grunnlag
-a|
-* Metastatic malignant neoplasm (disorder) (SNOMED-CT: 128462008)
 
-
-Designkommentar:
-Denne visis ikke i skjermbildet. 
-|at0006| 0..1| DV_DATE_TIME | Dato
-|
-
-
-Designkommentar:
-Dato for funn av metastase
-|at0022| 0..*| DV_CODED_TEXT | Metode
-a|
-* Biopsi (SNOMED-CT: 86273004)
-* Operasjonspreparat (SNOMED-CT: 387713003)
-* Radiologi (SNOMED-CT: 363679005)
-* Klinisk vurdering (SNOMED-CT: 58147004)
-
-
-Designkommentar:
-Typen undersøkelse eller utredning som er utført for å komme fram til funn av fjernmetastasen.
-Her er det tenkt at man kan ha flere utredningsmetoder. 
 5+a|*Anatomisk lokalisering* + 
 CLUSTER: _openEHR-EHR-CLUSTER.anatomical_location.v1_
-
-
-Designkommentar:
-Dette clusteret må gjentas for hver kroppssted metastasen befinner seg.
 |at0001| 1..1| DV_CODED_TEXT | Lokasjon
 a|
 * Lunge (SNOMED-CT: 39607008)
@@ -1292,11 +1122,40 @@ a|
 * Hjerne (SNOMED-CT: 12738006)
 * Benmarg (SNOMED-CT: 14016003)
 * Annet (SNOMED-CT: 74964007)
+
+
+Verdisett utarbeidet i samarbeid med klinikere.
 |at0002| 0..1| DV_CODED_TEXT | Side
 a|
 * at0003 -> Venstre 
 * at0004 -> Høyre 
+5+a|*Utredning metastase* + 
+CLUSTER: _openEHR-EHR-CLUSTER.clinical_evidence.v1_
+|at0003| 0..1| DV_CODED_TEXT | Grunnlag
+a|
+* Metastatic malignant neoplasm (disorder) (SNOMED-CT: 128462008)
+
+
+Settes automatisk til 128462008 - Metastatic malignant neoplasm (disorder) ved registrering av "Lokasjon".
+|at0006| 0..1| DV_DATE_TIME | Dato
+|
+
+
+For å angi dato da regionale lymfeknutemetastase ble påvist.
+|at0022| 0..*| DV_CODED_TEXT | Metode
+a|
+* Biopsi (SNOMED-CT: 86273004)
+* Operasjonspreparat (SNOMED-CT: 387713003)
+* Radiologi (SNOMED-CT: 363679005)
+* Klinisk vurdering (SNOMED-CT: 58147004)
 |at0023| 0..1| DV_TEXT | Merknad
+a|
+
+
+Ytterligere fritekstbeskrivelse av funnet.
+5+a|*Problem/diagnose detaljer* + 
+CLUSTER: _openEHR-EHR-CLUSTER.problem_diagnosis_dips.v1_
+|at0001| 0..1| DV_CODED_TEXT | ICD-10
 a|
 |at0070| 0..1| DV_DATE_TIME | Sist oppdatert
 |
@@ -1309,27 +1168,18 @@ a|
 EVALUATION: _openEHR-EHR-EVALUATION.problem_diagnosis.v1_
 
 
-Det er i praksis ikke lett å oppnå et klart skille mellom et problem og en diagnose. I klinisk dokumentasjon med denne arketypen ses problem og diagnose som et kontinuum, med økende krav til detaljer og støttende evidens for å underbygge en diagnose.
+Registrering av tilstedeværelse av uspesifikke lungenoduli på CT der metastase ikke kan utelukkes.
+
+Anatomisk lokasjon er kodet med SNOMED-CT kodd Settes automatisk til 39607008 - Lung structure (body structure) og Metode er kodet med 77477000 - Computed tomography (procedure).
+
 |at0002| 1..1| DV_CODED_TEXT | Problem/diagnosenavn
 a|
 * Uspesifikk lungenoduli på CT der metastase ikke kan utelukkes (SNOMED-CT: 445249002)
 
 
-Koding av navnet på problemet eller diagnosen med en terminologi er foretrukket hvis mulig.
-5+a|*Klinisk grunnlag* + 
-CLUSTER: _openEHR-EHR-CLUSTER.clinical_evidence.v1_
-|at0003| 0..1| DV_CODED_TEXT | Grunnlag
-a|
-* Multiple nodules of lung (disorder)| (SNOMED-CT: 445249002)
+445249002 = Multiple nodules of lung (disorder).
 
 
-Det anbefales å kode "Funn" med en terminologi, der det er mulig. For eksempel "Mantoux test", "AFP nivå", "Tumorstørrelse", "Genetisk test", "BRCA1 test", "Histopatologisvar", "Fysisk funn", "Funn ved operasjon", "FIGO stadium", "Symptom", "Tumorgradering", "Klinisk inntrykk". Dersom grunnlaget er tilstrekkelig identifisert i "Resultat" eller "Strukturert resultat" kan dette elementet være overflødig, og har derfor blitt satt som valgfritt.
-|at0022| 0..1| DV_CODED_TEXT | Metode
-a|
-* Computed tomography (procedure) (SNOMED-CT: 77477000)
-
-
-Metoden bør vurderes kodet med en terminologi der dette er mulig. For eksempel fysisk undersøkelse, røntgen thorax, patologisvar, koloskopi.
 5+a|*Anatomisk lokalisering* + 
 CLUSTER: _openEHR-EHR-CLUSTER.anatomical_location.v1_
 |at0001| 1..1| DV_CODED_TEXT | Navn på kroppssted
@@ -1337,9 +1187,21 @@ a|
 * Lung structure (body structure) (SNOMED-CT: 39607008)
 
 
-Dette dataelementet er det eneste obligatoriske dataelementet i arketypen og bør brukes som det primære dataelementet for registrering av en anatomisk lokalisering. Det er sterkt anbefalt at "Navn på kroppssted" registreres så anatomisk spesifikt som mulig. For eksempel; registrer "øvre øyelokk" heller enn "øyelokk" med "øvre" som kvalifikator; "femte ribben" heller enn "ribben" med en numerisk kvalifikator. Bruk de andre dataelementene for lateralitet, aspekt, region og anatomisk linje for å gi mer detaljer. Dette dataelementet bør kodes med en terminologi som kan assistere beslutningsstøtte dersom mulig - en passende terminologi for bruk her kunne omfatte individuelle konsepter eller lister av prekoordinerte termer. Fritekst bør kun brukes hvis det ikke finnes en passende terminologi. 
+Settes automatisk til 39607008 - Lung structure (body structure) dersom bruker huker av for funnet.
+5+a|*Klinisk grunnlag* + 
+CLUSTER: _openEHR-EHR-CLUSTER.clinical_evidence.v1_
+|at0003| 0..1| DV_CODED_TEXT | Grunnlag
+a|
+* Multiple nodules of lung (disorder)| (SNOMED-CT: 445249002)
 
-Dersom navn på kroppssted er oppgitt i arketypen som denne arketypen er nøstet inn i, kan dette dataelementet være redundant. Imidlertid kan det være fornuftig å dobbeltregistrere navnet på kroppstedet for å støtte semantiske spørringer basert på denne arketypen i stedet for i arketypen den er nøstet inn i.
+
+Settes automatisk til 445249002 - Multiple nodules of lung (disorder) dersom bruker huker av for funnet.
+|at0022| 0..1| DV_CODED_TEXT | Metode
+a|
+* Computed tomography (procedure) (SNOMED-CT: 77477000)
+
+
+Settes automatisk til 77477000 - Computed tomography (procedure) dersom bruker huker av for funnet.
 |at0070| 0..1| DV_DATE_TIME | Sist oppdatert
 |
 |====
