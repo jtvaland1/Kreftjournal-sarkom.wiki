@@ -4,7 +4,7 @@
 == Metadata
 
 
-TemplateId:: onk_sarkom_utredning.v0.5.9
+TemplateId:: *onk_sarkom_utredning.v0.5.9*
 
 
 Archetype:: openEHR-EHR-COMPOSITION.encounter.v1
