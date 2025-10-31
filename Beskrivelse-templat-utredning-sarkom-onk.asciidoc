@@ -4,7 +4,7 @@
 == Metadata
 
 
-TemplateId:: onk_sarkom_utredning.v0.5.7
+TemplateId:: onk_sarkom_utredning.v0.5.9
 
 
 Archetype:: openEHR-EHR-COMPOSITION.encounter.v1
@@ -671,7 +671,7 @@ a|
 Verdisett for spesifisering av anatomisk lokasjon av primærtumor er utarbeidet i samarbeid med klinikere. Subsett av spesifikke lokasjoner tilgjengeliggjøres i nedtrekkslisten basert på valg i "Lokasjon". 
 
 Verdisett er både kodet med SNOMED-CT og NORPAT-T.
-|at0002| 0..1| DV_CODED_TEXT | Side
+|at0002| 0..1| DV_CODED_TEXT | Side (angis kun for parorgan)
 a|
 * at0003 -> Venstre 
 * at0004 -> Høyre 
@@ -736,22 +736,28 @@ a|
 * Klinisk (SNOMED-CT: 58147004)
 
 
-BNA (18.mars 2025): Er det ikke feil terminologi id på dette feltet? Det står NORPAT, men skal vel være SNOMED-CT?
+Eksponeres i skjema dersom PET-CT ikke angis som diagnostisk metode.
+|at0022| 0..1| DV_CODED_TEXT | PET-CT gjennomført
+a|
+* PET-CT (SNOMED-CT: 450436003)
+
+
+Eksponeres i skjema dersom PET-CT ikke angis som diagnostisk metode.
 |at0001| 0..1| DV_TEXT | Merknad diagnostisk metode
 a|
 
 
-Ytterligere fritekstbeskrivelse av utredningsmetode
+Ytterligere fritekstbeskrivelse av utredningsmetode.
 5+a|*Prøvemateriale* + 
 CLUSTER: _openEHR-EHR-CLUSTER.specimen.v1_
 |at0001| 0..1| DV_TEXT | Preparatnummer
 a|
-|at0007| 0..1| DV_CODED_TEXT | Prøvetakingsmetode
+|at0007| 0..1| DV_CODED_TEXT | Type biopsi
 a|
 * Finnålsaspirasjonscytologi (FNAC) (SNOMED-CT: 48635004)
 * Nålebiopsi (grovnålsbiopsi/pistolbiopsi) (SNOMED-CT: 129249002)
 * Åpen biopsi (SNOMED-CT: 119283008)
-* Pipelle (SNOMED-CT: 134279003)
+* Pipelle (endometrium) (SNOMED-CT: 134279003)
 * Uterin abrasio (SNOMED-CT: 1082411000202100)
 * Eksisjonsbiopsi (SNOMED-CT: 8889005)
 * Stansebiopsi (SNOMED-CT: 68660007)
@@ -804,7 +810,7 @@ a|
 * Stadium IV (no.onk.figo: 4)
 
 
-FIGO-stadium kan angis ved sarkom i kvinnelige genitalia. 
+FIGO-stadium eksponeres ved Anatomisk kategori = Kvinnelige genitalia.
 5+a|*Problem/diagnose detaljer* + 
 CLUSTER: _openEHR-EHR-CLUSTER.problem_diagnosis_dips.v1_
 
@@ -838,9 +844,6 @@ CLUSTER: _openEHR-EHR-CLUSTER.clinical_evidence.v1_
 |at0003| 0..1| DV_CODED_TEXT | Grunnlag
 a|
 * Length dimension of neoplasm (observable entity) (SNOMED-CT: 263605001)
-
-
-Settes automatisk til "Primary tumor size (observable entity)" eller "Length dimension of neoplasm (observable entity)" når "Aktuell tumorhendelse" er hhv = "Primærtumor (med eller uten metastase(r))" eller "Lokalt residiv (med eller uten metastase(r))".
 5+a|*Fysiske dimensjoner* + 
 CLUSTER: _openEHR-EHR-CLUSTER.physical_dimensions.v1_
 |at0052| 0..1| DV_QUANTITY | Største diameter
@@ -853,6 +856,7 @@ CLUSTER: _openEHR-EHR-CLUSTER.physical_dimensions.v1_
 a|
 * CT (SNOMED-CT: 77477000)
 * MR (SNOMED-CT: 113091000)
+* Ultralyd (SNOMED-CT: 16310003)
 * Patologi (SNOMED-CT: 108257001)
 5+a|*Klinisk grunnlag - bløtvevskomponent (bensarkom)* + 
 CLUSTER: _openEHR-EHR-CLUSTER.clinical_evidence.v1_
@@ -867,15 +871,13 @@ a|
 * Ikke mulig å klassifisere (SNOMED-CT: 397376003)
 
 
+Eksponeres når anatomisk kategori = Ben.
 Verdisett hentet fra KREMT.
 5+a|*Klinisk grunnlag - dybde (bløtvevssarkom)* + 
 CLUSTER: _openEHR-EHR-CLUSTER.clinical_evidence.v1_
 |at0003| 0..1| DV_CODED_TEXT | Grunnlag
 a|
 * Depth of direct invasion by neoplasm (observable entity) (SNOMED-CT: 396236002)
-
-
-Det anbefales å kode "Funn" med en terminologi, der det er mulig. For eksempel "Mantoux test", "AFP nivå", "Tumorstørrelse", "Genetisk test", "BRCA1 test", "Histopatologisvar", "Fysisk funn", "Funn ved operasjon", "FIGO stadium", "Symptom", "Tumorgradering", "Klinisk inntrykk". Dersom grunnlaget er tilstrekkelig identifisert i "Resultat" eller "Strukturert resultat" kan dette elementet være overflødig, og har derfor blitt satt som valgfritt.
 |at0005| 0..*| DV_CODED_TEXT | Dybde
 a|
 * Hud (SNOMED-CT: 409782005)
@@ -887,6 +889,7 @@ a|
 * Ukjent (SNOMED-CT: 261665006)
 
 
+Eksponeres når anatomisk kategori = Bløtvev.
 Verdisett hentet fra KREMT.
 |at0073| 0..1| DV_CODED_TEXT | Diagnostisk sikkerhet
 a|
@@ -915,6 +918,9 @@ a|
 * Nei (SNOMED-CT: 373067005)
 * Ukjent (SNOMED-CT: 261665006)
 * Ikke mulig å klassifisere (SNOMED-CT: 1156316003)
+
+
+Eksponeres når anatomisk kategori = Organer, Retroperitoneum og andre hulrom, og Kvinnelige genitalia.
 5+a|*Spesifikt problem eller diagnose (2)* + 
 CLUSTER: _at0022_
 |at0004| 1..1| DV_CODED_TEXT | Problem/diagnosenavn
@@ -926,6 +932,9 @@ a|
 * Nei (SNMED-CT: 373067005)
 * Ukjent (SNMED-CT: 261665006)
 * Ikke mulig å klassifisere (SNMED-CT: 1156316003)
+
+
+Eksponeres når anatomisk kategori = Organer, Retroperitoneum og andre hulrom, og Kvinnelige genitalia.
 5+a|*Spesifikt problem eller diagnose (3)* + 
 CLUSTER: _at0022_
 |at0004| 1..1| DV_CODED_TEXT | Problem/diagnosenavn
@@ -936,6 +945,9 @@ a|
 * at0023 -> Ja 
 * at0024 -> Nei 
 * at0027 -> Ukjent 
+
+
+Eksponeres når anatomisk kategori = Organer, Retroperitoneum og andre hulrom, og Kvinnelige genitalia.
 |====
 == problem_oncology_lymph_node_sjk
 == Regional lymfeknutemetastase_10
@@ -973,7 +985,7 @@ a|
 
 
 Lokasjon av regional lymfeknutemetastase angis i fritekst.
-|at0002| 0..1| DV_CODED_TEXT | Side
+|at0002| 0..1| DV_CODED_TEXT | Side (angis kun for parorgan)
 a|
 * at0003 -> Venstre 
 * at0004 -> Høyre 
@@ -1042,7 +1054,7 @@ a|
 
 
 Lokasjon av annen regional metastase angis i fritekst.
-|at0002| 0..1| DV_CODED_TEXT | Side
+|at0002| 0..1| DV_CODED_TEXT | Side (angis kun for parorgan)
 a|
 * at0003 -> Venstre 
 * at0004 -> Høyre 
@@ -1125,7 +1137,7 @@ a|
 
 
 Verdisett utarbeidet i samarbeid med klinikere.
-|at0002| 0..1| DV_CODED_TEXT | Side
+|at0002| 0..1| DV_CODED_TEXT | Side (angis kun for parorgan)
 a|
 * at0003 -> Venstre 
 * at0004 -> Høyre 
@@ -1147,6 +1159,7 @@ a|
 * Biopsi (SNOMED-CT: 86273004)
 * Operasjonspreparat (SNOMED-CT: 387713003)
 * Radiologi (SNOMED-CT: 363679005)
+* PET-CT (SNOMED-CT: 450436003)
 * Klinisk vurdering (SNOMED-CT: 58147004)
 |at0023| 0..1| DV_TEXT | Merknad
 a|
@@ -1217,7 +1230,7 @@ a|
 * Genetic test (procedure) (SNOMED-CT: 405824009)
 
 
-Undersøkelsesnavnet kan dekke ett enkelt resultat eller en gruppe av resultater. Undersøkelsesnavnet kan kodes med medisinsk kodeverk som for eksempel NLK (Norsk laboratoriekodeverk), LOINC, SNOMED CT eller lokale laboratoriekodeverk. Eksempler kan være "Glukose", "Elektrolytter", "Blodgass", "Differensialtelling", "Dyrkning", "Kortisol (morgen)" eller "histologi melanom". Navnet kan noen ganger inneholde typen prøvemateriale og/eller pasientstatus, for eksempel "fastende blodglukose" "Kalium i svette", eller inneholde annen informasjon, som "Kalium (PNA blodgass)".
+Settes automatisk til 405824009 - Genetic test (procedure) ved registrering av "Dato/tid for prøvetaking".
 5+a|*Prøvemateriale* + 
 CLUSTER: _openEHR-EHR-CLUSTER.specimen.v1_
 
@@ -1225,16 +1238,13 @@ CLUSTER: _openEHR-EHR-CLUSTER.specimen.v1_
 For eksempel kroppsvev eller kroppsvæske.
 |at0015| 0..1| DV_DATE_TIME | Dato/tid for prøvetaking
 |
-
-
-Denne dato/tidsregistreringen vil primært registreres i forbindelse med INSTRUCTION-timing, ACTION-tid, eller OBSERVATION-tider. Imidlertid er dette en kritisk informasjonsbit, og det kan være nyttig å ha mulighet til å også knytte den direkte til prøvematerialet.
 5+a|*Analyseresultat* + 
 CLUSTER: _openEHR-EHR-CLUSTER.laboratory_test_analyte.v1_
 |at0024| 0..1| DV_TEXT | Analysenavn
 a|
 
 
-Verdien for dette elementet blir vanligvis lagt inn i en spesialisering av denne arketypen, i en templat, eller i applikasjonen. For eksempel "serum natrium" eller "hemoglobin". Det er sterkt anbefalt å kode dette elementet med en terminologi, for eksempel Norsk laboratoriekodeverk, NPU, LOINC, SNOMED CT eller lokale kodesett.
+Navn av biomarkør angis i fritekst.
 |at0001| 0..1| DV_CODED_TEXT | Analyseresultat
 a|
 * Påvist (tilstede) (SNOMED-CT: 52101004)
@@ -1242,23 +1252,16 @@ a|
 * Ikke utført (SNOMED-CT: 385660001)
 
 
-For eksempel "7,3 mmol/L" eller "Forhøyet". Datatypen "Udefinert datatype" må begrenses til en passende datatype i en spesialisering, et templat eller i applikasjonen. Datatypen Quantity har attributter fra referansemodellen som dekker flagg for normalt/unormalt, referanseområder og approksimeringer. Se https://specifications.openehr.org/releases/RM/latest/data_types.html#_dv_quantity_class for mer detaljer.
+
 |at0101| 0..1| DV_TEXT | Merknad
 a|
 5+a|*Rekvisisjonsdetaljer* + 
 CLUSTER: _at0094_
-
-
-I de fleste situasjoner finnes det én rekvisisjon og ett korresponderende svar, men under noen omstendigheter kan flere rekvisisjoner representeres ved hjelp av en enkelt laboratorieresultat-arketype.
-
-For eksempel kan en kliniker bestille "glukose" i en rekvisisjon og "urea og elektrolytter" i en ytterligere rekvisisjon, mens laboratoriet utfører begge analysene og sender en samlet rapport.
 |at0063| 0..1| DV_TEXT | Rekvisisjonsnummer
 a|
 
 
-Når Laboratorieinformasjonssystemet (LIMS) tildeler en identifikator, åpnes det for sporing av fremdriften/prosessforløpet på bestillingen av undersøkelsen/rekvisisjonen og for å koble undersøkelsesresultatet til rekvisisjonen/bestillingen. Som regel tilsvarer dette HL7 "Filler Order Identifier".
-
-Denne identifikatoren kalles også ofte "rekvisisjonsnummer" eller "remissenummer".
+Rekvisisjonsnummer angis i fritekst. 
 |====
 == Klinisk sammendrag
 [options="header", cols="3,3,5,5,30"]
