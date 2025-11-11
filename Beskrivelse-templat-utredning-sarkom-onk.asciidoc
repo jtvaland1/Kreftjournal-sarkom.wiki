@@ -4,7 +4,7 @@
 == Metadata
 
 
-TemplateId:: *onk_sarkom_utredning.v0.5.9*
+TemplateId:: onk_sarkom_utredning.v0.5.12
 
 
 Archetype:: openEHR-EHR-COMPOSITION.encounter.v1
@@ -55,12 +55,6 @@ a|
 * Lokalt residiv (med eller uten metastase(r)) (SNOMED-CT: 25173007)
 * Kun metastase(r) (SNOMED-CT: 128462008)
 * Annet (SNOMED-CT: 74964007)
-|at0005| 0..1| DV_CODED_TEXT | Tilstede?
-a|
-* at0023 -> Ja 
-
-
-Settes automatisk til "Ja" ved valg av tumorhendelse.
 |====
 == Kartleggingspørsmål om sykdomshåndtering (henvisning)
 [options="header", cols="3,3,5,5,30"]
@@ -84,9 +78,6 @@ a|
 
 
 
-|at0005| 0..1| DV_CODED_TEXT | Spesifikk sykdomshåndtering?
-a|
-* at0023 -> Ja 
 |at0037| 0..1| DV_DATE_TIME | Dato for henvisning sarkomsenter
 |
 5+a|*Organisasjon* + 
@@ -354,17 +345,11 @@ a|
 
 
 Verdisett for predisponerende tilstander er hentet fra KREMT.
-|at0005| 0..1| DV_CODED_TEXT | Tilstede?
-a|
-* at0023 -> Ja 
-
-
-Settes automatisk til "Ja" ved registrering av spesifikk predisponerende tilstand.
 |at0025| 0..1| DV_TEXT | Merknad
 a|
 
 
-Ytterligere fritekstbeskrivelse om den spesifikke tilstanden. 
+Ytterligere fritekstbeskrivelse om den spesifikke predisponerende tilstanden. 
 |====
 == Tidligere kreft/kreftbehandling
 == Tidligere kreft
@@ -388,19 +373,13 @@ a|
 CLUSTER: _at0022_
 |at0004| 1..1| DV_CODED_TEXT | ICD-kode
 a|
-|at0005| 0..1| DV_CODED_TEXT | Tilstede?
-a|
-* at0023 -> Ja 
-
-
-Settes automatisk til "Ja" ved registrering av ICD-10 kode.
 |at0040| 0..*| DV_DATE_TIME | Dato bekreftet
 |
 |at0025| 0..1| DV_TEXT | Merknad
 a|
 
 
-Ytterligere fritekstbeskrivelse av kreftdiagnose.
+Ytterligere fritekstbeskrivelse om den spesifikk tidligere kreftdiagnosen.
 |====
 == Tidligere kreftbehandling
 [options="header", cols="3,3,5,5,30"]
@@ -430,12 +409,6 @@ a|
 
 
 Verdisett for behandlingstype ved tidligere kreftbehandling er hentet fra KREMT.
-|at0005| 0..1| DV_CODED_TEXT | Utført?
-a|
-* at0023 -> Ja 
-
-
-Settes automatisk til "Ja" ved registrering av behandlingstype ved tidligere kreftbehandling.
 |at0037| 0..1| DV_DATE_TIME | Behandlingsstart
 |
 |at0037| 0..1| DV_DATE_TIME | Behandlingsslutt
@@ -444,7 +417,7 @@ Settes automatisk til "Ja" ved registrering av behandlingstype ved tidligere kre
 a|
 
 
-Ytterligere fritekstbeskrivelse om spesifikk tidligere kreftbehandling.
+Ytterligere fritekstbeskrivelse om den spesifikke tidligere kreftbehandlingen.
 |====
 == Tidsfestet fritekst
 [options="header", cols="3,3,5,5,30"]
@@ -484,6 +457,9 @@ Det er brukt lokalt kodeverk da det ikke finnes gode SNOMED-CT koder for dette.
 |NodeId|Attr.|RM Type| Name |Description
 5+a|*Kartleggingsspørsmål om symptomer/sykdomstegn* + 
 OBSERVATION: _openEHR-EHR-OBSERVATION.symptom_sign_screening.v1_
+
+
+Bruker legger til utfyllende informasjon om symptomer i Anamnese.
 |at0034| 0..1| DV_CODED_TEXT | Kartleggingsformål
 a|
 * Symptom_onk (no.onk.kartlegging: 05)
@@ -534,78 +510,36 @@ CLUSTER: _at0022_
 |at0004| 1..1| DV_CODED_TEXT | Prosedyrenavn
 a|
 * Finnålsaspirasjonscytologi (FNAC) (SNOMED-CT: 48635004)
-|at0005| 0..1| DV_CODED_TEXT | Utført?
-a|
-* at0023 -> Ja 
-
-
-Settes automatisk til "Ja" ved registrering av prosedyre.
 5+a|*Spesifikk prosedyre #2* + 
 CLUSTER: _at0022_
 |at0004| 1..1| DV_CODED_TEXT | Prosedyrenavn
 a|
 * Nålebiopsi (grovnålsbiopsi/pistolbiopsi) (SNOMED-CT: 129249002)
-|at0005| 0..1| DV_CODED_TEXT | Utført?
-a|
-* at0023 -> Ja 
-
-
-Settes automatisk til "Ja" ved registrering av prosedyre.
 5+a|*Spesifikk prosedyre #3* + 
 CLUSTER: _at0022_
 |at0004| 1..1| DV_CODED_TEXT | Prosedyrenavn
 a|
 * Åpen biopsi (SNOMED-CT: 119283008)
-|at0005| 0..1| DV_CODED_TEXT | Utført?
-a|
-* at0023 -> Ja 
-
-
-Settes automatisk til "Ja" ved registrering av prosedyre.
 5+a|*Spesifikk prosedyre #4* + 
 CLUSTER: _at0022_
 |at0004| 1..1| DV_CODED_TEXT | Prosedyrenavn
 a|
 * Pipelle (SNOMED-CT: 134279003)
-|at0005| 0..1| DV_CODED_TEXT | Utført?
-a|
-* at0023 -> Ja 
-
-
-Settes automatisk til "Ja" ved registrering av prosedyre.
 5+a|*Spesifikk prosedyre #5* + 
 CLUSTER: _at0022_
 |at0004| 1..1| DV_CODED_TEXT | Prosedyrenavn
 a|
 * Uterin abrasio (SNOMED-CT: 1082411000202100)
-|at0005| 0..1| DV_CODED_TEXT | Utført?
-a|
-* at0023 -> Ja 
-
-
-Settes automatisk til "Ja" ved registrering av prosedyre.
 5+a|*Spesifikk prosedyre #6* + 
 CLUSTER: _at0022_
 |at0004| 1..1| DV_CODED_TEXT | Prosedyrenavn
 a|
 * Reseksjon (SNOMED-CT: 65801008)
-|at0005| 0..1| DV_CODED_TEXT | Utført?
-a|
-* at0023 -> Ja 
-
-
-Settes automatisk til "Ja" ved registrering av prosedyre.
 5+a|*Spesifikk prosedyre #7* + 
 CLUSTER: _at0022_
 |at0004| 1..1| DV_CODED_TEXT | Prosedyrenavn
 a|
 * Stansebiopsi (SNOMED-CT: 68660007)
-|at0005| 0..1| DV_CODED_TEXT | Utført?
-a|
-* at0023 -> Ja 
-
-
-Settes automatisk til "Ja" ved registrering av prosedyre.
 |====
 == ECOG funksjonsstatus
 [options="header", cols="3,3,5,5,30"]
@@ -635,6 +569,15 @@ a|
 
 
 Klassifiserer primærtumor som en neoplastisk sykdom for gruppering på tvers av kreftformene med SNOMED-CT kode 55342001 - Neoplastic disease (disorder). Dermed dekkes både maligne, benigne og usikker benigne/maligne tumorer.
+|at0079| 0..1| DV_CODED_TEXT | Variant
+a|
+* Lokalt (no.onc.tumorevent.hendelse: 01)
+* Regionalt (no.onc.tumorevent.hendelse: 02)
+* Metastasert (no.onc.tumorevent.hendelse: 03)
+* Biokjemisk (no.onc.tumorevent.hendelse: 04)
+
+
+Settes automatisk til "01 - Lokalt" når "Aktuell tumorhendelse" = "Lokalt residiv (med eller uten metastase(r))".
 |at0009| 0..1| DV_TEXT | Overordnet merknad om diagnose/utbredelse ved diagnosetidspunkt
 a|
 |at0012| 0..1| DV_CODED_TEXT | Anatomisk kategori
@@ -690,11 +633,8 @@ I Sarkom benyttes feltet kodet med mulig verdi:
 SNOMED-CT::1340012009|Stråleindusert|
 
 Også kjent som 'etiologi'. Det anbefales å kode "Årsak" med en ekstern terminologi dersom det er mulig.
-|at0003| 0..1| DV_DATE_TIME | Dato diagnosebekreftelse (dato svar diagnostisk prøve foreligger)
+|at0003| 0..1| DV_DATE_TIME | Diagnosedato (diagnostisk undersøkelse utført)
 |
-
-
-Delvise datoer er tillatt. Dersom individet er under ett år gammel, må komplett dato eller som et minimum måned og år oppgis for å muliggjøre presise beregninger av alder, f.eks. ved bruk i beslutningsstøttesystemer. Data registrert eller importert som "alder ved tidspunkt når diagnosen stilles" bør konverteres til en dato ved hjelp av individets fødselsdato.
 5+a|*Oncology problem details dips* + 
 CLUSTER: _openEHR-EHR-CLUSTER.oncology_problem_details_dips.v1_
 
@@ -725,7 +665,7 @@ a|
 
 
 Verdisett (kunnskapsbase) for morfologiske diagnoser relatert til ben- og bløtvevssvulster er utarbeidet i samarbeid med klinikere. Diagnoser er kodet med NORPAT og ICD-O, samt kategorisert som malign, benign eller usikker malign/benign.
-|at0006| 0..1| DV_DATE_TIME | Diagnosedato (dato utførelse diagnostisk undersøkelse)
+|at0006| 0..1| DV_DATE_TIME | Dato diagnosebekreftelse (diagnostisk prøvesvar foreligger)
 |
 |at0022| 0..1| DV_CODED_TEXT | Diagnostisk metode
 a|
@@ -734,20 +674,22 @@ a|
 * Radiologi (SNOMED-CT: 363679005)
 * PET-CT (SNOMED-CT: 450436003)
 * Klinisk (SNOMED-CT: 58147004)
-
-
-Eksponeres i skjema dersom PET-CT ikke angis som diagnostisk metode.
-|at0022| 0..1| DV_CODED_TEXT | PET-CT gjennomført
-a|
-* PET-CT (SNOMED-CT: 450436003)
-
-
-Eksponeres i skjema dersom PET-CT ikke angis som diagnostisk metode.
 |at0001| 0..1| DV_TEXT | Merknad diagnostisk metode
 a|
 
 
 Ytterligere fritekstbeskrivelse av utredningsmetode.
+5+a|*Klinisk grunnlag (PET-CT)* + 
+CLUSTER: _openEHR-EHR-CLUSTER.clinical_evidence.v1_
+|at0003| 0..1| DV_CODED_TEXT | Grunnlag
+a|
+* Morphologic finding (finding) (SNOMED-CT: 72724002)
+|at0022| 0..1| DV_CODED_TEXT | Metode
+a|
+* PET-CT gjennomført (SNOMED-CT: 450436003)
+
+
+For å angi om PET-CT var utført i de tilfeller hvor diagnostisk metode ikke er PET-CT. Eksponere dersom "Diagnostisk metode" ikke er lik "PET-CT".
 5+a|*Prøvemateriale* + 
 CLUSTER: _openEHR-EHR-CLUSTER.specimen.v1_
 |at0001| 0..1| DV_TEXT | Preparatnummer
@@ -833,12 +775,15 @@ Vi bruker feltene i arketypen for progresjon og bedringsfase for å uttrykke hhv
 I tillegg legges manifisteringen (lokalt, metastase, etc.) inn i feltet forekomst. 
 
 Det ser ut til å være en struktur som følger arketypen godt. 
+|at0102| 0..1| DV_CODED_TEXT | Progresjon
+a|
+* at0105 -> I forverring 
 |at0083| 0..1| DV_CODED_TEXT | Residiv
 a|
 * at0097 -> Residivert 
 
 
-Settes automatisk som "Residiviert" når "Aktuell tumorhendelse" = "Lokalt residiv (med eller uten metastase(r))" eller "Kun metastase(r)".
+Settes automatisk til "Residiviert" når "Aktuell tumorhendelse" = "Lokalt residiv (med eller uten metastase(r))" eller "Kun metastase(r)".
 5+a|*Klinisk grunnlag - diameter primærtumor* + 
 CLUSTER: _openEHR-EHR-CLUSTER.clinical_evidence.v1_
 |at0003| 0..1| DV_CODED_TEXT | Grunnlag
