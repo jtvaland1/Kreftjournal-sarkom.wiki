@@ -4,7 +4,7 @@
 == Metadata
 
 
-TemplateId:: onk_sarkom_utredning.v0.5.12
+TemplateId:: onk_sarkom_utredning.v0.5.15
 
 
 Archetype:: openEHR-EHR-COMPOSITION.encounter.v1
@@ -75,7 +75,8 @@ a|
 * Referral to further evaluation and/or treatment (situation) (SNOMED-CT: 10051000202100)
 
 
-
+Settes automatisk til 10051000202100 -
+Referral to further evaluation and/or treatment (situation) ved registrering av henvisningsdato.
 
 
 |at0037| 0..1| DV_DATE_TIME | Dato for henvisning sarkomsenter
@@ -91,6 +92,9 @@ a|
 * Spesialistsentre og private (no.onk.sykehusnavnrhf: 5)
 * Fastlege (no.onk.sykehusnavnrhf: 7)
 * Annet (no.onk.sykehusnavnrhf: 6)
+
+
+Verdisett hentet fra KREMT.
 5+a|*Helse sør-øst* + 
 CLUSTER: _openEHR-EHR-CLUSTER.organisation.v1_
 
@@ -133,7 +137,7 @@ a|
 * Annet (no.onk.sykehusnavnhfsorost: 1)
 
 
-Kodet med KREMT sine koder.
+Verdisett og koder hentet fra KREMT.
 5+a|*Helse Vest* + 
 CLUSTER: _openEHR-EHR-CLUSTER.organisation.v1_
 
@@ -155,7 +159,7 @@ a|
 * Annet (no.onk.sykehusnavnhfvest: 1)
 
 
-Kodet med KREMT sine koder.
+Verdisett og koder hentet fra KREMT.
 5+a|*Helse Midt* + 
 CLUSTER: _openEHR-EHR-CLUSTER.organisation.v1_
 
@@ -174,7 +178,7 @@ a|
 * Annet (no.onk.sykehusnavnhfmidt: 1)
 
 
-Kodet med KREMT sine koder.
+Verdisett og koder hentet fra KREMT.
 5+a|*Helse Nord* + 
 CLUSTER: _openEHR-EHR-CLUSTER.organisation.v1_
 
@@ -197,7 +201,7 @@ a|
 * Annet (no.onk.sykehusnavnhfnord: 1)
 
 
-Kodet med KREMT sine koder.
+Verdisett og koder hentet fra KREMT.
 5+a|*Spesialistsentre og private* + 
 CLUSTER: _openEHR-EHR-CLUSTER.organisation.v1_
 |at0001| 0..1| DV_CODED_TEXT | SyhkehusnavnSpesSenter
@@ -291,7 +295,7 @@ a|
 * Annet (no.onk.sykehusnavnspessenter: 1)
 
 
-Kodet med KREMT sine koder.
+Verdisett og koder hentet fra KREMT.
 5+a|*Spesifiser annet SykehusnavnRHF* + 
 CLUSTER: _openEHR-EHR-CLUSTER.organisation.v1_
 |at0001| 0..1| DV_TEXT | Spesifiser SykehusnavnRHF
@@ -625,7 +629,7 @@ a|
 Ytterligere fritekstbeskrivelse av anatomisk lokasjon av primærtumor som ikke er omfattet av andre felt.
 |at0078| 0..1| DV_CODED_TEXT | Årsak
 a|
-* Stråleindusert (SNOMED-CT: 1340012009)
+* Potensielt stråleindusert (SNOMED-CT: 1340012009)
 
 
 I Sarkom benyttes feltet kodet med mulig verdi: 
@@ -895,34 +899,41 @@ a|
 Eksponeres når anatomisk kategori = Organer, Retroperitoneum og andre hulrom, og Kvinnelige genitalia.
 |====
 == problem_oncology_lymph_node_sjk
-== Regional lymfeknutemetastase_10
+== Regional lymfeknutemetastase
 [options="header", cols="3,3,5,5,30"]
 |====
 |NodeId|Attr.|RM Type| Name |Description
-5+a|*Regional lymfeknutemetastase_10* + 
+5+a|*Regional lymfeknutemetastase* + 
 EVALUATION: _openEHR-EHR-EVALUATION.problem_diagnosis.v1_
 
 
 Registrering av detaljer om regionale lymfeknutemetastaser. 
 
-"Problem/diagnosenavn" er kodet med SNOMED-CT kode 94392001 - Metastatic malignant neoplasm to lymph node (disorder) og "Variant" er kodet med SNOMED-CT kode 410674003 - Regional (qualifier value).
+"Problem/diagnosenavn" er kodet med SNOMED-CT kode 399374009 - Metastase i regionale lymfeknuter og "Variant" er kodet med SNOMED-CT kode 410674003 - Regional (qualifier value).
 
 En instans av arketypen per regionale lymfeknutemetastase.
-|at0002| 1..1| DV_CODED_TEXT | Regional lymfeknutemetastase
+|at0002| 1..1| DV_CODED_TEXT | Metastase
 a|
-* Metastatic malignant neoplasm to lymph node (disorder) (SNOMED-CT: 94392001)
+* Metastase i regionale lymfeknuter (SNOMED-CT: 399374009)
 
 
-Settes automatisk til 94392001 - Metastatic malignant neoplasm to lymph node (disorder) ved registrering av "Lokasjon".
-
-
- 
+Settes automatisk til 399374009 - Metastase i regionale lymfeknuter ved registrering av "Lokasjon".
 |at0079| 0..1| DV_CODED_TEXT | Variant
 a|
-* Regional (qualifier value) (SNOMED-CT: 410674003)
+* Regional (SNOMED-CT: 410674003)
 
 
 Settes automatisk til 410674003 - Regional (qualifier value) ved registrering av "Lokasjon".
+|at0009| 0..1| DV_TEXT | Merknad
+a|
+
+
+Ytterligere fritekstbeskrivelse av funnet.
+|at0003| 0..1| DV_DATE_TIME | Dato bekreftet
+|
+
+
+For å angi dato da regionale lymfeknutemetastase ble påvist.
 5+a|*Anatomisk lokalisering* + 
 CLUSTER: _openEHR-EHR-CLUSTER.anatomical_location.v1_
 |at0001| 1..1| DV_TEXT | Lokasjon
@@ -930,35 +941,20 @@ a|
 
 
 Lokasjon av regional lymfeknutemetastase angis i fritekst.
-|at0002| 0..1| DV_CODED_TEXT | Side (angis kun for parorgan)
-a|
-* at0003 -> Venstre 
-* at0004 -> Høyre 
-5+a|*Utredningsmetode regionale lymfeknutemetastaser* + 
+5+a|*Klinisk grunnlag* + 
 CLUSTER: _openEHR-EHR-CLUSTER.clinical_evidence.v1_
 |at0003| 0..1| DV_CODED_TEXT | Grunnlag
 a|
-* Metastatic malignant neoplasm to lymph node (disorder) (SNOMED-CT: 94392001)
+* Regional lymph node metastasis present (finding) (SNOMED-CT: 399374009)
 
 
-Settes automatisk til 94392001 - Metastatic malignant neoplasm to lymph node (disorder) ved registrering av "Lokasjon".
-
-|at0006| 0..1| DV_DATE_TIME | Dato
-|
-
-
-For å angi dato da regionale lymfeknutemetastase ble påvist.
+Settes automatisk til 399374009 - Metastase i regionale lymfeknuter ved registrering av "Lokasjon".
 |at0022| 0..*| DV_CODED_TEXT | Metode
 a|
 * Biopsi (SNOMED-CT: 86273004)
 * Operasjonspreparat (SNOMED-CT: 387713003)
 * Radiologi (SNOMED-CT: 363679005)
 * Klinisk vurdering (SNOMED-CT: 58147004)
-|at0023| 0..1| DV_TEXT | Merknad
-a|
-
-
-Ytterligere fritekstbeskrivelse av funnet.
 5+a|*Problem/diagnose detaljer* + 
 CLUSTER: _openEHR-EHR-CLUSTER.problem_diagnosis_dips.v1_
 |at0001| 0..1| DV_CODED_TEXT | ICD-10
@@ -967,11 +963,11 @@ a|
 |
 |====
 == problem_oncology_metastasis_sjk
-== Regional metastase
+== Annen regional metastase
 [options="header", cols="3,3,5,5,30"]
 |====
 |NodeId|Attr.|RM Type| Name |Description
-5+a|*Regional metastase* + 
+5+a|*Annen regional metastase* + 
 EVALUATION: _openEHR-EHR-EVALUATION.problem_diagnosis.v1_
 
 
@@ -982,16 +978,26 @@ Registrering av detaljer om andre regionale metastaser.
 En instans av arketypen per annen regional metastase.
 |at0002| 1..1| DV_CODED_TEXT | Metastase
 a|
-* Metastatic malignant neoplasm (disorder) (SNOMED-CT: 128462008)
+* Metastase (SNOMED-CT: 128462008)
 
 
 Settes automatisk til 128462008 - Metastatic malignant neoplasm (disorder) ved registrering av "Lokasjon".
 |at0079| 0..1| DV_CODED_TEXT | Variant
 a|
-* Regional (qualifier value) (SNOMED-CT: 410674003)
+* Regional (SNOMED-CT: 410674003)
 
 
 Settes automatisk til 410674003 - Regional (qualifier value) ved registrering av "Lokasjon".
+|at0009| 0..1| DV_TEXT | Merknad
+a|
+
+
+Ytterligere fritekstbeskrivelse av funnet.
+|at0003| 0..1| DV_DATE_TIME | Dato bekreftet
+|
+
+
+For å angi dato da annen regional metastase ble påvist.
 5+a|*Anatomisk lokalisering* + 
 CLUSTER: _openEHR-EHR-CLUSTER.anatomical_location.v1_
 |at0001| 1..1| DV_TEXT | Lokasjon
@@ -999,11 +1005,7 @@ a|
 
 
 Lokasjon av annen regional metastase angis i fritekst.
-|at0002| 0..1| DV_CODED_TEXT | Side (angis kun for parorgan)
-a|
-* at0003 -> Venstre 
-* at0004 -> Høyre 
-5+a|*Utredning metastase* + 
+5+a|*Klinisk grunnlag* + 
 CLUSTER: _openEHR-EHR-CLUSTER.clinical_evidence.v1_
 |at0003| 0..1| DV_CODED_TEXT | Grunnlag
 a|
@@ -1011,106 +1013,12 @@ a|
 
 
 Settes automatisk til 128462008 - Metastatic malignant neoplasm (disorder) ved registrering av "Lokasjon".
-|at0006| 0..1| DV_DATE_TIME | Dato
-|
-
-
-For å angi dato da annen regional metastase ble påvist.
 |at0022| 0..*| DV_CODED_TEXT | Metode
 a|
 * Biopsi (SNOMED-CT: 86273004)
 * Operasjonspreparat (SNOMED-CT: 387713003)
 * Radiologi (SNOMED-CT: 363679005)
 * Klinisk vurdering (SNOMED-CT: 58147004)
-|at0023| 0..1| DV_TEXT | Merknad
-a|
-
-
-Ytterligere fritekstbeskrivelse av funnet.
-5+a|*Problem/diagnose detaljer* + 
-CLUSTER: _openEHR-EHR-CLUSTER.problem_diagnosis_dips.v1_
-|at0001| 0..1| DV_CODED_TEXT | ICD-10
-a|
-|at0070| 0..1| DV_DATE_TIME | Sist oppdatert
-|
-|====
-== Fjernmetastase
-[options="header", cols="3,3,5,5,30"]
-|====
-|NodeId|Attr.|RM Type| Name |Description
-5+a|*Fjernmetastase* + 
-EVALUATION: _openEHR-EHR-EVALUATION.problem_diagnosis.v1_
-
-
-Registrering av detaljer om fjernmetastaser.
-
-"Problem/diagnosenavn" er kodet med SNOMED-CT kode 94392001 - Metastatic malignant neoplasm to lymph node (disorder) og "Variant" er kodet med 261007001 - Distant (qualifier value).
-
-
-En instans av arketypen per fjernmetastase.
-|at0002| 1..1| DV_CODED_TEXT | Metastase
-a|
-* Metastatic malignant neoplasm (disorder) (SNOMED-CT: 128462008)
-
-
-Settes automatisk til 128462008 - Metastatic malignant neoplasm (disorder) ved registrering av "Lokasjon".
-|at0079| 0..1| DV_CODED_TEXT | Variant
-a|
-* Distant (qualifier value) (SNOMED-CT: 261007001)
-
-
-Settes automatisk til 261007001 - Distant (qualifier value) ved registrering av "Lokasjon".
-
-
-
-5+a|*Anatomisk lokalisering* + 
-CLUSTER: _openEHR-EHR-CLUSTER.anatomical_location.v1_
-|at0001| 1..1| DV_CODED_TEXT | Lokasjon
-a|
-* Lunge (SNOMED-CT: 39607008)
-* Skjelett (SNOMED-CT: 113192009)
-* Lymfeknuter (SNOMED-CT: 59441001)
-* Lever (SNOMED-CT: 10200004)
-* Bløtvev (SNOMED-CT: 87784001)
-* Retroperitoneum (SNOMED-CT: 82849001)
-* Peritoneum (SNOMED-CT: 15425007)
-* Periosteum (SNOMED-CT: 33840008)
-* Abdominale organer annet enn lever (SNOMED-CT: 699602007)
-* Hjerne (SNOMED-CT: 12738006)
-* Benmarg (SNOMED-CT: 14016003)
-* Annet (SNOMED-CT: 74964007)
-
-
-Verdisett utarbeidet i samarbeid med klinikere.
-|at0002| 0..1| DV_CODED_TEXT | Side (angis kun for parorgan)
-a|
-* at0003 -> Venstre 
-* at0004 -> Høyre 
-5+a|*Utredning metastase* + 
-CLUSTER: _openEHR-EHR-CLUSTER.clinical_evidence.v1_
-|at0003| 0..1| DV_CODED_TEXT | Grunnlag
-a|
-* Metastatic malignant neoplasm (disorder) (SNOMED-CT: 128462008)
-
-
-Settes automatisk til 128462008 - Metastatic malignant neoplasm (disorder) ved registrering av "Lokasjon".
-|at0006| 0..1| DV_DATE_TIME | Dato
-|
-
-
-For å angi dato da regionale lymfeknutemetastase ble påvist.
-|at0022| 0..*| DV_CODED_TEXT | Metode
-a|
-* Biopsi (SNOMED-CT: 86273004)
-* Operasjonspreparat (SNOMED-CT: 387713003)
-* Radiologi (SNOMED-CT: 363679005)
-* PET-CT (SNOMED-CT: 450436003)
-* Klinisk vurdering (SNOMED-CT: 58147004)
-|at0023| 0..1| DV_TEXT | Merknad
-a|
-
-
-Ytterligere fritekstbeskrivelse av funnet.
 5+a|*Problem/diagnose detaljer* + 
 CLUSTER: _openEHR-EHR-CLUSTER.problem_diagnosis_dips.v1_
 |at0001| 0..1| DV_CODED_TEXT | ICD-10
@@ -1160,6 +1068,80 @@ a|
 
 
 Settes automatisk til 77477000 - Computed tomography (procedure) dersom bruker huker av for funnet.
+|at0070| 0..1| DV_DATE_TIME | Sist oppdatert
+|
+|====
+== Fjernmetastase
+[options="header", cols="3,3,5,5,30"]
+|====
+|NodeId|Attr.|RM Type| Name |Description
+5+a|*Fjernmetastase* + 
+EVALUATION: _openEHR-EHR-EVALUATION.problem_diagnosis.v1_
+
+
+Registrering av detaljer om fjernmetastaser.
+
+"Problem/diagnosenavn" er kodet med SNOMED-CT kode 28462008 - Metastatic malignant neoplasm (disorder) og "Variant" er kodet med 261007001 - Distant (qualifier value).
+|at0002| 1..1| DV_CODED_TEXT | Metastase
+a|
+* Metastase (SNOMED-CT: 128462008)
+
+
+Settes automatisk til 128462008 - Metastatic malignant neoplasm (disorder) ved registrering av "Lokasjon".
+|at0079| 0..1| DV_CODED_TEXT | Variant
+a|
+* Fjern (SNOMED-CT: 261007001)
+
+
+Settes automatisk til 261007001 - Distant (qualifier value) ved registrering av "Lokasjon".
+|at0009| 0..1| DV_TEXT | Merknad
+a|
+
+
+Ytterligere fritekstbeskrivelse av funnet.
+|at0003| 0..1| DV_DATE_TIME | Dato bekreftet
+|
+
+
+For å angi dato da fjernmetastase ble påvist.
+5+a|*Anatomisk lokalisering* + 
+CLUSTER: _openEHR-EHR-CLUSTER.anatomical_location.v1_
+|at0001| 1..1| DV_CODED_TEXT | Lokasjon
+a|
+* Lunge (SNOMED-CT: 39607008)
+* Skjelett (SNOMED-CT: 113192009)
+* Lymfeknuter (SNOMED-CT: 59441001)
+* Lever (SNOMED-CT: 10200004)
+* Bløtvev (SNOMED-CT: 87784001)
+* Retroperitoneum (SNOMED-CT: 82849001)
+* Peritoneum (SNOMED-CT: 15425007)
+* Periosteum (SNOMED-CT: 33840008)
+* Abdominale organer annet enn lever (SNOMED-CT: 699602007)
+* Hjerne (SNOMED-CT: 12738006)
+* Benmarg (SNOMED-CT: 14016003)
+* Annet (SNOMED-CT: 74964007)
+
+
+Verdisett utarbeidet i samarbeid med klinikere.
+5+a|*Klinisk grunnlag* + 
+CLUSTER: _openEHR-EHR-CLUSTER.clinical_evidence.v1_
+|at0003| 0..1| DV_CODED_TEXT | Grunnlag
+a|
+* Metastatic malignant neoplasm (disorder) (SNOMED-CT: 128462008)
+
+
+Settes automatisk til 128462008 - Metastatic malignant neoplasm (disorder) ved registrering av "Lokasjon".
+|at0022| 0..*| DV_CODED_TEXT | Metode
+a|
+* Biopsi (SNOMED-CT: 86273004)
+* Operasjonspreparat (SNOMED-CT: 387713003)
+* Radiologi (SNOMED-CT: 363679005)
+* PET-CT (SNOMED-CT: 450436003)
+* Klinisk vurdering (SNOMED-CT: 58147004)
+5+a|*Problem/diagnose detaljer* + 
+CLUSTER: _openEHR-EHR-CLUSTER.problem_diagnosis_dips.v1_
+|at0001| 0..1| DV_CODED_TEXT | ICD-10
+a|
 |at0070| 0..1| DV_DATE_TIME | Sist oppdatert
 |
 |====
