@@ -4,7 +4,7 @@
 == Metadata
 
 
-TemplateId:: onk_sarkom_utredning.v0.5.15
+TemplateId:: onk_sarkom_utredning.v0.5.19
 
 
 Archetype:: openEHR-EHR-COMPOSITION.encounter.v1
@@ -342,7 +342,7 @@ a|
 * Multiple osteokondromer (MO) (ORPHA: 321)
 * Olliers sykdom (ORPHA: 296)
 * Carneys triade (ORPHA: 139411)
-* Li-Fraumenis syndrom (ORPHA: 524)
+* Li-Fraumenis syndrom/TP53 (ORPHA: 524)
 * Maffuccis syndrom (ORPHA: 163634)
 * Pagets sykdom (ORPHA: 2801)
 * Cowdens syndrom (ORPHA: 201)
@@ -377,6 +377,16 @@ a|
 CLUSTER: _at0022_
 |at0004| 1..1| DV_CODED_TEXT | ICD-kode
 a|
+* Kreft i gastrointestinaltraktus (ICD-10: Z85.0)
+* Kreft i trachea, bronkier eller lunger (ICD-10: Z85.1)
+* Kreft i andre luftveis- og thoraxorganer (ICD-10: Z85.2)
+* Brystkreft (ICD-10: Z85.3)
+* Kreft i kjønnsorganer (ICD-10: Z85.4)
+* Kreft i urinveier (ICD-10: Z85.5)
+* Leukemi (ICD-10: Z85.6)
+* Andre ondartede svulster i lymfatisk/hematopoetisk vev (ICD-10: Z85.7)
+* Kreft i andre spesifiserte organer (ICD-10: Z85.8)
+* Kreft, uspesifisert lokalisasjon (ICD-10: Z85.9)
 |at0040| 0..*| DV_DATE_TIME | Dato bekreftet
 |
 |at0025| 0..1| DV_TEXT | Merknad
@@ -650,6 +660,8 @@ a|
 
 
 Angir at det forekommer flere primærtumorer med samme morfologi. 
+|at0002| 0..1| DV_TEXT | Merknad
+a|
 5+a|*Klinisk grunnlag - morfologi* + 
 CLUSTER: _openEHR-EHR-CLUSTER.clinical_evidence.v1_
 
@@ -696,7 +708,7 @@ a|
 For å angi om PET-CT var utført i de tilfeller hvor diagnostisk metode ikke er PET-CT. Eksponere dersom "Diagnostisk metode" ikke er lik "PET-CT".
 5+a|*Prøvemateriale* + 
 CLUSTER: _openEHR-EHR-CLUSTER.specimen.v1_
-|at0001| 0..1| DV_TEXT | Preparatnummer
+|at0001| 0..1| DV_TEXT | Rekvisisjonsnummer
 a|
 |at0007| 0..1| DV_CODED_TEXT | Type biopsi
 a|
@@ -822,6 +834,8 @@ a|
 
 Eksponeres når anatomisk kategori = Ben.
 Verdisett hentet fra KREMT.
+|at0023| 0..1| DV_TEXT | Merknad bløtvevskomponent
+a|
 5+a|*Klinisk grunnlag - dybde (bløtvevssarkom)* + 
 CLUSTER: _openEHR-EHR-CLUSTER.clinical_evidence.v1_
 |at0003| 0..1| DV_CODED_TEXT | Grunnlag
@@ -835,11 +849,14 @@ a|
 * Muskulatur (SNOMED-CT: 409772009)
 * Intermuskulært (SNOMED-CT: 568041000202100)
 * Innvekst i ben (SNOMED-CT: 409773004)
+* Annet (SNOMED-CT: 74964007)
 * Ukjent (SNOMED-CT: 261665006)
 
 
 Eksponeres når anatomisk kategori = Bløtvev.
 Verdisett hentet fra KREMT.
+|at0023| 0..1| DV_TEXT | Nærmere beskrivelse av lokale forhold
+a|
 |at0073| 0..1| DV_CODED_TEXT | Diagnostisk sikkerhet
 a|
 * at0074 -> Mistenkt 
