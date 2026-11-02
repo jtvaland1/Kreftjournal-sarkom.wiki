@@ -4,7 +4,7 @@
 == Metadata
 
 
-TemplateId:: onk_sarkom_utredning.v0.5.19
+TemplateId:: onk_sarkom_utredning.v0.5.24
 
 
 Archetype:: openEHR-EHR-COMPOSITION.encounter.v1
@@ -337,15 +337,15 @@ Overordnet fritekstbeskrivelse av predisponerende tilstander.
 CLUSTER: _at0022_
 |at0004| 1..1| DV_CODED_TEXT | Predisponerende tilstand
 a|
-* Neurofibromatose (ORPHA: 636)
-* Retinoblastom (ORPHA: 357027)
-* Multiple osteokondromer (MO) (ORPHA: 321)
-* Olliers sykdom (ORPHA: 296)
-* Carneys triade (ORPHA: 139411)
-* Li-Fraumenis syndrom/TP53 (ORPHA: 524)
-* Maffuccis syndrom (ORPHA: 163634)
-* Pagets sykdom (ORPHA: 2801)
-* Cowdens syndrom (ORPHA: 201)
+* Neurofibromatose (SNOMED-CT: 92824003)
+* Retinoblastom (SNOMED-CT: 370967009)
+* Multiple osteokondromer (MO) (SNOMED-CT: 716742001)
+* Olliers sykdom (SNOMED-CT: 268274005)
+* Carneys triade (SNOMED-CT: 733492003)
+* Li-Fraumenis syndrom/TP53 (SNOMED-CT: 428850001)
+* Maffuccis syndrom (SNOMED-CT: 46041001)
+* Pagets sykdom (SNOMED-CT: 9723006)
+* Cowdens syndrom (SNOMED-CT: 58037000)
 
 
 Verdisett for predisponerende tilstander er hentet fra KREMT.
@@ -375,7 +375,7 @@ a|
 * at0033 -> Ukjent 
 5+a|*Spesifikt problem eller diagnose* + 
 CLUSTER: _at0022_
-|at0004| 1..1| DV_CODED_TEXT | ICD-kode
+|at0004| 1..1| DV_CODED_TEXT | Diagnose
 a|
 * Kreft i gastrointestinaltraktus (ICD-10: Z85.0)
 * Kreft i trachea, bronkier eller lunger (ICD-10: Z85.1)
@@ -461,6 +461,7 @@ EVALUATION: _openEHR-EHR-EVALUATION.reason_for_encounter.v1_
 a|
 * Symptomer (no.onk.henvisningsaarsak: 2)
 * Tilfeldig funn (no.onk.henvisningsaarsak: 3)
+* Bifunn ved utredning/operasjon (no.onk.henvisningsaarsak: 4)
 
 
 Det er brukt lokalt kodeverk da det ikke finnes gode SNOMED-CT koder for dette.
@@ -477,11 +478,6 @@ Bruker legger til utfyllende informasjon om symptomer i Anamnese.
 |at0034| 0..1| DV_CODED_TEXT | Kartleggingsformål
 a|
 * Symptom_onk (no.onk.kartlegging: 05)
-|at0028| 0..1| DV_CODED_TEXT | Tilstedeværelse symptomer?
-a|
-* at0031 -> Ja 
-* at0032 -> Nei 
-* at0033 -> Ukjent 
 |at0029| 0..1| DV_DATE_TIME | Tidspunkt for symptomdebut
 |
 |====
@@ -528,7 +524,7 @@ a|
 CLUSTER: _at0022_
 |at0004| 1..1| DV_CODED_TEXT | Prosedyrenavn
 a|
-* Nålebiopsi (grovnålsbiopsi/pistolbiopsi) (SNOMED-CT: 129249002)
+* Grovnålsbiopsi inkl. pistolbiopsi (SNOMED-CT: 9911007)
 5+a|*Spesifikk prosedyre #3* + 
 CLUSTER: _at0022_
 |at0004| 1..1| DV_CODED_TEXT | Prosedyrenavn
@@ -560,15 +556,15 @@ a|
 |====
 |NodeId|Attr.|RM Type| Name |Description
 5+a|*ECOG funksjonsstatus* + 
-OBSERVATION: _openEHR-EHR-OBSERVATION.ecog.v1_
+OBSERVATION: _openEHR-EHR-OBSERVATION.ecog.v2_
 |at0004| 1..1| DV_ORDINAL | ECOG funksjonsstatus
 a|
-* 0 - Asymptomatisk I stand til å utføre enhver normal aktivitet uten begrensning.
-* 1 - Symptomatisk, fullt oppegående Ikke i stand til fysisk krevende aktivitet, men oppegående og i stand til å utføre lett arbeid.
-* 2 - Symptomatisk, sengeliggende <50 % av våken tid Oppegående og i stand til all egenpleie, men ikke i stand til noe arbeid; oppe og i bevegelse mer enn 50% av våken tid.
-* 3 - Symptomatisk, sengeliggende > 50 % av våken tid Bare i stand til begrenset egenpleie, bundet til seng eller stol > 50 % av våken tid.
-* 4 - Helt sengeliggende Helt hjelpetrengende; klarer ikke noen egenpleie; helt bundet til seng eller stol.
-* 5 - Død Pasienten er død.
+* 0 - I stand til å utføre enhver normal aktivitet uten begrensning. 
+* 1 - Ikke i stand til fysisk krevende aktivitet, men oppegående og i stand til å utføre lett arbeid. 
+* 2 - Oppegående og i stand til all egenpleie, men ikke i stand til noe arbeid; oppe og i bevegelse mer enn 50% av våken tid. 
+* 3 - Bare i stand til begrenset egenpleie, bundet til seng eller stol > 50 % av våken tid. 
+* 4 - Helt hjelpetrengende; klarer ikke noen egenpleie; helt bundet til seng eller stol. 
+* 5 - Død 
 |====
 == problem_oncology_sjk
 == Problem/diagnose (inkl TNM)_01
@@ -689,7 +685,7 @@ a|
 * Operasjonspreparat (SNOMED-CT: 387713003)
 * Radiologi (SNOMED-CT: 363679005)
 * PET-CT (SNOMED-CT: 450436003)
-* Klinisk (SNOMED-CT: 58147004)
+* Klinisk (SNOMED-CT: 5880005)
 |at0001| 0..1| DV_TEXT | Merknad diagnostisk metode
 a|
 
@@ -713,7 +709,7 @@ a|
 |at0007| 0..1| DV_CODED_TEXT | Type biopsi
 a|
 * Finnålsaspirasjonscytologi (FNAC) (SNOMED-CT: 48635004)
-* Nålebiopsi (grovnålsbiopsi/pistolbiopsi) (SNOMED-CT: 129249002)
+* Grovnålsbiopsi inkl. pistolbiopsi (SNOMED-CT: 9911007)
 * Åpen biopsi (SNOMED-CT: 119283008)
 * Pipelle (endometrium) (SNOMED-CT: 134279003)
 * Uterin abrasio (SNOMED-CT: 1082411000202100)
@@ -815,9 +811,10 @@ CLUSTER: _openEHR-EHR-CLUSTER.physical_dimensions.v1_
 |
 |at0022| 0..1| DV_CODED_TEXT | Utredningsmetode
 a|
+* Klinisk (SNOMED-CT: 5880005)
+* Ultralyd (SNOMED-CT: 16310003)
 * CT (SNOMED-CT: 77477000)
 * MR (SNOMED-CT: 113091000)
-* Ultralyd (SNOMED-CT: 16310003)
 * Patologi (SNOMED-CT: 108257001)
 5+a|*Klinisk grunnlag - bløtvevskomponent (bensarkom)* + 
 CLUSTER: _openEHR-EHR-CLUSTER.clinical_evidence.v1_
@@ -826,10 +823,10 @@ a|
 * Depth of direct invasion by neoplasm (observable entity) (SNOMED-CT: 396236002)
 |at0005| 0..1| DV_CODED_TEXT | Bløtvevskomponent
 a|
-* Intraossøs tumor (SNOMED-CT: 568051000202102)
-* Penetrasjon av cortex/periost (SNOMED-CT: 568031000202106)
+* Ja (SNOMED-CT: 373066001)
+* Nei (SNOMED-CT: 373067005)
 * Ukjent (SNOMED-CT: 261665006)
-* Ikke mulig å klassifisere (SNOMED-CT: 397376003)
+* Ikke mulig å klassifisere (SNOMED-CT: 1156316003)
 
 
 Eksponeres når anatomisk kategori = Ben.
@@ -894,10 +891,10 @@ a|
 * Pathological fracture (disorder) (SNOMED-CT: 268029009)
 |at0005| 0..1| DV_CODED_TEXT | Patologisk fraktur?
 a|
-* Ja (SNMED-CT: 373066001)
-* Nei (SNMED-CT: 373067005)
-* Ukjent (SNMED-CT: 261665006)
-* Ikke mulig å klassifisere (SNMED-CT: 1156316003)
+* Ja (SNOMED-CT: 373066001)
+* Nei (SNOMED-CT: 373067005)
+* Ukjent (SNOMED-CT: 261665006)
+* Ikke mulig å klassifisere (SNOMED-CT: 1156316003)
 
 
 Eksponeres når anatomisk kategori = Organer, Retroperitoneum og andre hulrom, og Kvinnelige genitalia.
@@ -931,13 +928,13 @@ Registrering av detaljer om regionale lymfeknutemetastaser.
 En instans av arketypen per regionale lymfeknutemetastase.
 |at0002| 1..1| DV_CODED_TEXT | Metastase
 a|
-* Metastase i regionale lymfeknuter (SNOMED-CT: 399374009)
+* Metastatic malignant neoplasm to lymph node (disorder) (SNOMED-CT: 94392001)
 
 
 Settes automatisk til 399374009 - Metastase i regionale lymfeknuter ved registrering av "Lokasjon".
 |at0079| 0..1| DV_CODED_TEXT | Variant
 a|
-* Regional (SNOMED-CT: 410674003)
+* Regional (qualifier value) (SNOMED-CT: 410674003)
 
 
 Settes automatisk til 410674003 - Regional (qualifier value) ved registrering av "Lokasjon".
@@ -962,7 +959,7 @@ Lokasjon av regional lymfeknutemetastase angis i fritekst.
 CLUSTER: _openEHR-EHR-CLUSTER.clinical_evidence.v1_
 |at0003| 0..1| DV_CODED_TEXT | Grunnlag
 a|
-* Regional lymph node metastasis present (finding) (SNOMED-CT: 399374009)
+* Metastatic malignant neoplasm to lymph node (disorder) (SNOMED-CT: 94392001)
 
 
 Settes automatisk til 399374009 - Metastase i regionale lymfeknuter ved registrering av "Lokasjon".
@@ -971,7 +968,7 @@ a|
 * Biopsi (SNOMED-CT: 86273004)
 * Operasjonspreparat (SNOMED-CT: 387713003)
 * Radiologi (SNOMED-CT: 363679005)
-* Klinisk vurdering (SNOMED-CT: 58147004)
+* Klinisk vurdering (SNOMED-CT: 5880005)
 5+a|*Problem/diagnose detaljer* + 
 CLUSTER: _openEHR-EHR-CLUSTER.problem_diagnosis_dips.v1_
 |at0001| 0..1| DV_CODED_TEXT | ICD-10
@@ -995,13 +992,13 @@ Registrering av detaljer om andre regionale metastaser.
 En instans av arketypen per annen regional metastase.
 |at0002| 1..1| DV_CODED_TEXT | Metastase
 a|
-* Metastase (SNOMED-CT: 128462008)
+* Metastatic malignant neoplasm (disorder) (SNOMED-CT: 128462008)
 
 
 Settes automatisk til 128462008 - Metastatic malignant neoplasm (disorder) ved registrering av "Lokasjon".
 |at0079| 0..1| DV_CODED_TEXT | Variant
 a|
-* Regional (SNOMED-CT: 410674003)
+* Regional (qualifier value) (SNOMED-CT: 410674003)
 
 
 Settes automatisk til 410674003 - Regional (qualifier value) ved registrering av "Lokasjon".
@@ -1107,7 +1104,7 @@ a|
 Settes automatisk til 128462008 - Metastatic malignant neoplasm (disorder) ved registrering av "Lokasjon".
 |at0079| 0..1| DV_CODED_TEXT | Variant
 a|
-* Fjern (SNOMED-CT: 261007001)
+* Distant (qualifier value) (SNOMED-CT: 261007001)
 
 
 Settes automatisk til 261007001 - Distant (qualifier value) ved registrering av "Lokasjon".
